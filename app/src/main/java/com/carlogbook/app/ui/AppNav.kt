@@ -39,8 +39,8 @@ fun AppNav(vm: MainViewModel = viewModel()) {
             CarsScreen(
                 vm = vm,
                 onOpenCar = { nav.navigate("history/$it") },
-                onAddCar = { nav.navigate("car_edit/0") },
-                onEditCar = { nav.navigate("car_edit/$it") },
+                onAddCar = { nav.navigate("car_new") },
+                onCarSettings = { nav.navigate("car_settings/$it") },
                 onBackup = { nav.navigate("backup") },
                 onSettings = { nav.navigate("settings") }
             )
@@ -61,7 +61,7 @@ fun AppNav(vm: MainViewModel = viewModel()) {
                 onBack = { nav.popBackStack() },
                 onAddService = { nav.navigate("service_edit/$carId/0") },
                 onEditService = { serviceId -> nav.navigate("service_edit/$carId/$serviceId") },
-                onEditCar = { nav.navigate("car_edit/$carId") },
+                onCarSettings = { nav.navigate("car_settings/$carId") },
                 onOpenCategory = { categoryId -> nav.navigate("category/$carId/$categoryId") }
             )
         }
@@ -122,11 +122,15 @@ fun AppNav(vm: MainViewModel = viewModel()) {
             )
         }
 
+        composable("car_new") {
+            AddCarScreen(vm = vm, onDone = { nav.popBackStack() })
+        }
+
         composable(
-            route = "car_edit/{carId}",
+            route = "car_settings/{carId}",
             arguments = listOf(navArgument("carId") { type = NavType.LongType })
         ) { entry ->
-            CarEditScreen(
+            CarSettingsScreen(
                 vm = vm,
                 carId = entry.arguments?.getLong("carId") ?: 0L,
                 onDone = { nav.popBackStack() },

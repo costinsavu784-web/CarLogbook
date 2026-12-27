@@ -5,10 +5,12 @@ A free, personal car service logbook for Android. No account, no server, no ads.
 ## What it does
 
 - **Garage:** add several cars (name, make, model, year, odometer). The app reopens on the car you used last.
+- **Add car wizard and Car settings:** a new car is set up in steps: the car, its engine (fuel, hybrid, turbo, timing belt or chain, AdBlue), gearbox and driven wheels, then brakes, steering, springs, headlights and spare wheel. Car settings (gear icon on the car screen) changes the same answers later.
+- **Parts list per car:** the answers decide which components the car lists. A diesel gets glow plugs and no spark plugs, an automatic no clutch, a front-wheel-drive car no transfer case oil, an LPG car its LPG filters. "Don't know" never hides a part, and a part with logged services always stays visible.
 - **History:** every service for a car, newest first. Tap one to edit or delete it.
 - **Add service:** what you did (with quick-pick suggestions), date, kilometres, notes, and an optional "repeat every X km / Y months".
 - **Reminders:** a daily check (around 09:00) sends a notification when something is due soon or overdue. It also asks you to update your kilometres after 30 days, because the app cannot read the car's odometer.
-- **Per-car warning time:** by default 1,000 km and 14 days before a service is due. You can change it in Edit car.
+- **Per-car warning time:** by default 1,000 km and 14 days before a service is due. You can change it in Car settings.
 
 ## How to run it (free)
 
@@ -55,8 +57,8 @@ See `RELEASING.md` for how to publish a new version.
 
 ```
 app/src/main/java/com/carlogbook/app/
-  data/     Room database: Car, Service, DAOs, LastCar
-  domain/   Reminder calculation and text formatting
+  data/     Room database: Car (with its CarSpecs), Service, DAOs, LastCar, backup file
+  domain/   Component catalogue, Fitment (which parts a car has), reminders, text formatting
   notify/   Notification channel, daily background check
-  ui/       Compose screens: Cars, History, Service form, Car form, Upcoming
+  ui/       Compose screens: Cars, Car overview and history, Service form, Add car wizard, Car settings
 ```

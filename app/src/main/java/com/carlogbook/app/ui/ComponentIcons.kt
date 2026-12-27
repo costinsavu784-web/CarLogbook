@@ -2,12 +2,15 @@ package com.carlogbook.app.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AcUnit
+import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.EvStation
 import androidx.compose.material.icons.automirrored.filled.FactCheck
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.PropaneTank
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Sync
@@ -43,6 +46,9 @@ fun componentIcon(component: Component): Painter {
             "Service inspection", "Technical inspection" -> Icons.AutoMirrored.Filled.FactCheck
             "Insurance" -> Icons.Default.Shield
             "Road tax" -> Icons.AutoMirrored.Filled.ReceiptLong
+            "LPG tank", "CNG tanks" -> Icons.Default.PropaneTank
+            "Traction battery" -> Icons.Default.EvStation
+            "Air springs" -> Icons.Default.Air
             else -> Icons.Default.Build
         }
     )
@@ -50,7 +56,9 @@ fun componentIcon(component: Component): Painter {
 
 private fun customIcon(key: String): Int? = when (key) {
     "Engine oil" -> R.drawable.ic_comp_oil
-    "Oil filter", "Air filter", "Fuel filter", "Cabin filter", "Diesel particulate filter" -> R.drawable.ic_comp_filter
+    "Oil filter", "Air filter", "Fuel filter", "Cabin filter", "Diesel particulate filter",
+    "LPG filters", "CNG filter" -> R.drawable.ic_comp_filter
+    "Air suspension compressor" -> R.drawable.ic_comp_pump
     "Spark plugs", "Glow plugs" -> R.drawable.ic_comp_plug
     "Timing belt", "Auxiliary belt" -> R.drawable.ic_comp_belt
     "Timing chain" -> R.drawable.ic_comp_chain
@@ -58,8 +66,8 @@ private fun customIcon(key: String): Int? = when (key) {
     "Turbocharger" -> R.drawable.ic_comp_turbo
     "Engine mounts" -> R.drawable.ic_comp_mount
     "Injectors" -> R.drawable.ic_comp_injector
-    "Brake pads (front)", "Brake pads (rear)" -> R.drawable.ic_comp_pad
-    "Brake discs (front)", "Brake discs (rear)", "Clutch", "Dual-mass flywheel" -> R.drawable.ic_comp_disc
+    "Brake pads (front)", "Brake pads (rear)", "Brake shoes (rear)" -> R.drawable.ic_comp_pad
+    "Brake discs (front)", "Brake discs (rear)", "Brake drums (rear)", "Clutch", "Dual-mass flywheel" -> R.drawable.ic_comp_disc
     "Brake lines" -> R.drawable.ic_comp_pipe
     "Handbrake" -> R.drawable.ic_comp_handbrake
     "Shock absorbers (front)", "Shock absorbers (rear)" -> R.drawable.ic_comp_shock

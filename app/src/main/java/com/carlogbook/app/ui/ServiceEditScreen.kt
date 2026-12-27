@@ -57,9 +57,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carlogbook.app.R
+import com.carlogbook.app.data.CarSpecs
 import com.carlogbook.app.data.Service
 import com.carlogbook.app.data.ServiceDraft
 import com.carlogbook.app.data.ServicePart
+import com.carlogbook.app.data.specs
 import com.carlogbook.app.domain.Catalog
 import com.carlogbook.app.domain.Fmt
 import kotlinx.coroutines.launch
@@ -196,7 +198,12 @@ fun ServiceEditScreen(
 
     val usedNames by vm.jobNames.collectAsStateWithLifecycle()
     val placed by vm.placements.collectAsStateWithLifecycle()
+    val carFlow = remember(carId) { vm.car(carId) }
+    val car by carFlow.collectAsStateWithLifecycle(initialValue = null)
+    val specs = car?.specs ?: CarSpecs()
     val suggestions = (DefaultJobNames + placed.map { it.name } + usedNames.map { jobLabel(it) })
+        // No spark plugs offered for a diesel. Typing the name by hand still works.
+        .filter { name -> Catalog.builtInComponentFor(name)?.fits(specs) != false }
         .distinctBy { Catalog.componentKey(it) }
         .filter { name -> !hasJob(name) }
         .filter { jobInput.isBlank() || it.contains(jobInput, ignoreCase = true) }

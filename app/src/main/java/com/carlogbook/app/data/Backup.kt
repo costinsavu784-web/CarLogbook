@@ -29,11 +29,12 @@ data class GarageBackup(
  * another phone (or after a reinstall) never collides with existing rows.
  *
  * Format history: 1 = cars and services. 2 = adds "placements". 3 = adds "parts" per service.
- * 4 = adds "mounted" per car.
+ * 4 = adds "mounted" per car. 5 = adds the scanned code and time on parts. 6 = adds "knownProducts".
+ * 7 = adds "specs" per car (fuel, gearbox, drivetrain and so on; unknown answers are left out).
  */
 object BackupCodec {
 
-    const val FORMAT_VERSION = 6
+    const val FORMAT_VERSION = 7
     private const val APP_TAG = "CarLogbook"
 
     fun suggestedFileName(today: LocalDate = LocalDate.now()): String =
@@ -84,6 +85,10 @@ object BackupCodec {
                     .put("lastOdometerUpdate", LocalDate.ofEpochDay(c.lastOdometerUpdateDay).toString())
                     .put("warnBeforeKm", c.warnBeforeKm)
                     .put("warnBeforeDays", c.warnBeforeDays)
+                    .put("specs", JSONObject().also { o ->
+                        // Yes/no answers as JSON booleans, the rest as enum names.
+                        for ((key, value) in c.specs.toMap()) o.put(key, value.toBooleanStrictOrNull() ?: value)
+                    })
                     .put("services", services)
                     .put("mounted", JSONArray().also { arr ->
                         for (m in entry.mounted) {
@@ -149,6 +154,10 @@ object BackupCodec {
                 lastOdometerUpdateDay = c.optDay("lastOdometerUpdate") ?: LocalDate.now().toEpochDay(),
                 warnBeforeKm = c.optInt("warnBeforeKm", 1000),
                 warnBeforeDays = c.optInt("warnBeforeDays", 14)
+            ).withSpecs(
+                c.optJSONObject("specs")?.let { o ->
+                    CarSpecs.fromMap(o.keys().asSequence().associateWith { o.optString(it) })
+                } ?: CarSpecs()
             )
             val services = c.optJSONArray("services") ?: JSONArray()
             val list = List(services.length()) { j ->

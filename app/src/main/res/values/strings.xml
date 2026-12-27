@@ -13,7 +13,7 @@
     <string name="retry">Retry</string>
     <string name="add_service">Add service</string>
     <string name="add_car">Add car</string>
-    <string name="edit_car">Edit car</string>
+    <string name="car_settings">Car settings</string>
     <string name="history">History</string>
     <string name="overview">Overview</string>
     <string name="notes_optional">Notes (optional)</string>
@@ -47,6 +47,82 @@
     <string name="days_before">days before</string>
     <string name="save_car">Save car</string>
     <string name="delete_this_car">Delete this car</string>
+    <string name="section_car">Car</string>
+    <string name="section_reminders">Reminders</string>
+
+    <!-- New-car wizard -->
+    <string name="wizard_step">Step %1$d of %2$d</string>
+    <string name="next">Next</string>
+    <string name="wizard_car_intro">Give the car a name you will recognise. Make, model and year are optional.</string>
+    <string name="wizard_engine_intro">Your answers decide which parts the app lists for this car, for example spark plugs or glow plugs. Pick “Don’t know” when you are not sure: that answer never hides a part.</string>
+    <string name="wizard_transmission_intro">For example: no clutch on an automatic, no transfer case oil without all-wheel drive.</string>
+    <string name="wizard_chassis_intro">For example: drum brakes have shoes instead of pads, and LED headlights have no bulbs to change.</string>
+    <string name="wizard_summary_intro">This is what the app will list for this car. You can change every answer later in Car settings.</string>
+    <string name="wizard_answer_all">Answer each question to go on. “Don’t know” counts as an answer.</string>
+
+    <!-- Car specs -->
+    <string name="specs_prompt_title">What does this car have?</string>
+    <string name="specs_prompt_text">Set the engine, gearbox and drivetrain, and the parts list will leave out what this car does not have, like spark plugs on a diesel.</string>
+    <string name="specs_prompt_button">Set up</string>
+    <string name="specs_engine">Engine</string>
+    <string name="specs_transmission">Gearbox and drivetrain</string>
+    <string name="specs_chassis">Brakes, suspension and equipment</string>
+    <string name="spec_dont_know">Don’t know</string>
+    <string name="spec_yes">Yes</string>
+    <string name="spec_no">No</string>
+    <string name="spec_fuel">Fuel</string>
+    <string name="fuel_petrol">Petrol</string>
+    <string name="fuel_diesel">Diesel</string>
+    <string name="fuel_lpg">LPG</string>
+    <string name="fuel_cng">CNG (methane)</string>
+    <string name="fuel_electric">Electric</string>
+    <string name="spec_hybrid">Hybrid</string>
+    <string name="hybrid_mild">Mild hybrid (48 V)</string>
+    <string name="hybrid_full">Full hybrid</string>
+    <string name="hybrid_plug_in">Plug-in hybrid</string>
+    <string name="spec_turbo">Turbo</string>
+    <string name="turbo_no">No (naturally aspirated)</string>
+    <string name="spec_timing">Timing drive</string>
+    <string name="spec_timing_hint">The service book says it, or a parts shop can tell from the engine code.</string>
+    <string name="timing_belt">Belt</string>
+    <string name="timing_chain">Chain</string>
+    <string name="spec_adblue">AdBlue</string>
+    <string name="spec_adblue_hint">A blue filler cap next to the fuel filler or in the boot.</string>
+    <string name="spec_gearbox">Gearbox</string>
+    <string name="spec_gearbox_hint">An automatic with a torque converter has no clutch to replace. An automated manual (robotised) does.</string>
+    <string name="gearbox_manual">Manual</string>
+    <string name="gearbox_automatic">Automatic</string>
+    <string name="gearbox_dual_clutch">Dual-clutch (DSG, DCT)</string>
+    <string name="gearbox_cvt">CVT</string>
+    <string name="gearbox_amt">Automated manual</string>
+    <string name="spec_drivetrain">Driven wheels</string>
+    <string name="drive_fwd">Front</string>
+    <string name="drive_rwd">Rear</string>
+    <string name="drive_awd">All-wheel drive (4x4)</string>
+    <string name="spec_rear_brakes">Rear brakes</string>
+    <string name="rear_discs">Discs</string>
+    <string name="rear_drums">Drums</string>
+    <string name="spec_power_steering">Power steering</string>
+    <string name="spec_power_steering_hint">Hydraulic steering has a fluid reservoir under the bonnet.</string>
+    <string name="steering_electric">Electric</string>
+    <string name="steering_hydraulic">Hydraulic</string>
+    <string name="spec_suspension">Springs</string>
+    <string name="suspension_steel">Steel springs</string>
+    <string name="suspension_air_rear">Air springs at the rear</string>
+    <string name="suspension_air_all">Air springs front and rear</string>
+    <string name="spec_headlights">Headlights</string>
+    <string name="headlights_halogen">Halogen</string>
+    <string name="headlights_xenon">Xenon</string>
+    <string name="headlights_led">LED</string>
+    <string name="spec_spare_wheel">Spare wheel</string>
+    <string name="spare_no">No (repair kit or run-flats)</string>
+
+    <!-- Parts list summary -->
+    <string name="parts_list">Parts list</string>
+    <string name="parts_list_all">Nothing is left out: the app lists every part it knows.</string>
+    <string name="parts_list_added">Added for this car</string>
+    <string name="parts_list_removed">Not on this car</string>
+    <string name="parts_list_history_note">A part you have already logged stays in the list whatever the answers.</string>
 
     <!-- Car screen -->
     <string name="send_reminders_now">Send due reminders now</string>
@@ -97,6 +173,7 @@
     <string name="component_name">Component name</string>
     <string name="component_name_hint">For example: Intercooler</string>
     <string name="component_exists">A component with this name already exists.</string>
+    <string name="component_left_out">This car’s settings leave this part out. Change them in Car settings to list it.</string>
     <string name="wears_out">Wears out</string>
     <string name="wears_out_yes">Used up over km or time, like oil or pads. Shows a life bar.</string>
     <string name="wears_out_no">Works until it fails, like a sensor. No life bar.</string>
@@ -303,4 +380,13 @@
     <string name="comp_windscreen">Windscreen</string>
     <string name="comp_washer_fluid">Washer fluid</string>
     <string name="comp_rust_protection">Rust protection</string>
+    <string name="comp_lpg_filters">LPG filters</string>
+    <string name="comp_lpg_tank">LPG tank</string>
+    <string name="comp_cng_filter">CNG filter</string>
+    <string name="comp_cng_tanks">CNG tanks</string>
+    <string name="comp_brake_shoes_rear">Brake shoes (rear)</string>
+    <string name="comp_brake_drums_rear">Brake drums (rear)</string>
+    <string name="comp_air_springs">Air springs</string>
+    <string name="comp_air_compressor">Air suspension compressor</string>
+    <string name="comp_traction_battery">Traction battery</string>
 </resources>

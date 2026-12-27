@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carlogbook.app.R
+import com.carlogbook.app.data.specs
 import com.carlogbook.app.domain.Catalog
 import com.carlogbook.app.domain.ComponentStatus
 
@@ -63,8 +64,14 @@ fun CategoryScreen(
     val upcoming by upcomingFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     val services by servicesFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     val placements by vm.placements.collectAsStateWithLifecycle()
+    val carFlow = remember(carId) { vm.car(carId) }
+    val car by carFlow.collectAsStateWithLifecycle(initialValue = null)
+    val specs = car?.specs
 
-    val statuses = remember(upcoming, services, placements) { Catalog.status(upcoming, services, placements) }
+    // Wait for the car: its specs decide which components are listed.
+    val statuses = remember(specs, upcoming, services, placements) {
+        specs?.let { Catalog.status(upcoming, services, placements, it) } ?: emptyList()
+    }
     val category = statuses.firstOrNull { it.category.id == categoryId }
     val isOther = categoryId == Catalog.OTHER_ID
 
@@ -93,9 +100,12 @@ fun CategoryScreen(
     }
 
     if (adding) {
+        val leftOut = remember(specs) { specs?.let { Catalog.leftOut(it) } ?: emptyList() }
         AddComponentDialog(
             categoryName = category?.category?.displayName ?: "",
             existingNames = statuses.flatMap { s -> s.components.flatMap { listOf(it.component.name, it.component.displayName) } },
+            // Adding one of these would file it here and still not list it, because the specs leave it out.
+            isLeftOut = { name -> leftOut.any { it.matches(name) } },
             onAdd = { name, wears ->
                 vm.placeComponent(name, categoryId, wears)
                 adding = false
@@ -243,6 +253,7 @@ private fun MoveDialog(
 private fun AddComponentDialog(
     categoryName: String,
     existingNames: List<String>,
+    isLeftOut: (String) -> Boolean,
     onAdd: (name: String, wears: Boolean) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -250,6 +261,8 @@ private fun AddComponentDialog(
     var wears by remember { mutableStateOf(true) }
     val clean = name.trim()
     val duplicate = existingNames.any { it.equals(clean, ignoreCase = true) }
+    val leftOut = !duplicate && clean.isNotEmpty() && isLeftOut(clean)
+    val blocked = duplicate || leftOut
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -262,11 +275,11 @@ private fun AddComponentDialog(
                     label = { Text(stringResource(R.string.component_name)) },
                     placeholder = { Text(stringResource(R.string.component_name_hint)) },
                     singleLine = true,
-                    isError = duplicate,
-                    supportingText = if (duplicate) {
-                        { Text(stringResource(R.string.component_exists)) }
-                    } else {
-                        null
+                    isError = blocked,
+                    supportingText = when {
+                        duplicate -> { { Text(stringResource(R.string.component_exists)) } }
+                        leftOut -> { { Text(stringResource(R.string.component_left_out)) } }
+                        else -> null
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -287,7 +300,7 @@ private fun AddComponentDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onAdd(clean, wears) }, enabled = clean.isNotEmpty() && !duplicate) {
+            TextButton(onClick = { onAdd(clean, wears) }, enabled = clean.isNotEmpty() && !blocked) {
                 Text(stringResource(R.string.add))
             }
         },

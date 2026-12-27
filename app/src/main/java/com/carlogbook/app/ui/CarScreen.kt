@@ -22,11 +22,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalButton
@@ -61,6 +64,7 @@ import com.carlogbook.app.data.Car
 import com.carlogbook.app.data.LastCar
 import com.carlogbook.app.data.Service
 import com.carlogbook.app.data.ServicePart
+import com.carlogbook.app.data.specs
 import com.carlogbook.app.domain.Catalog
 import com.carlogbook.app.domain.CategoryStatus
 import com.carlogbook.app.domain.Fmt
@@ -81,7 +85,7 @@ fun CarScreen(
     onBack: () -> Unit,
     onAddService: () -> Unit,
     onEditService: (Long) -> Unit,
-    onEditCar: () -> Unit,
+    onCarSettings: () -> Unit,
     onOpenCategory: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -98,7 +102,10 @@ fun CarScreen(
     val parts by partsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     val partsByService = remember(parts) { parts.groupBy { it.serviceId } }
     val currentCar = car
-    val categories = remember(upcoming, services, placements) { Catalog.status(upcoming, services, placements) }
+    // Wait for the car: its specs decide which components are listed.
+    val categories = remember(currentCar, upcoming, services, placements) {
+        currentCar?.let { Catalog.status(upcoming, services, placements, it.specs) } ?: emptyList()
+    }
 
     var tab by rememberSaveable { mutableIntStateOf(TAB_OVERVIEW) }
 
@@ -133,8 +140,8 @@ fun CarScreen(
                         }) {
                             Icon(Icons.Default.NotificationsActive, contentDescription = stringResource(R.string.send_reminders_now))
                         }
-                        IconButton(onClick = onEditCar) {
-                            Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_car))
+                        IconButton(onClick = onCarSettings) {
+                            Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.car_settings))
                         }
                     }
                 )
@@ -158,6 +165,7 @@ fun CarScreen(
                 categories = categories,
                 hasServices = services.isNotEmpty(),
                 onUpdateOdometer = { showOdometer = true },
+                onSetUpSpecs = onCarSettings,
                 onOpenCategory = onOpenCategory,
                 modifier = Modifier.padding(padding)
             )
@@ -181,16 +189,22 @@ private fun OverviewTab(
     categories: List<CategoryStatus>,
     hasServices: Boolean,
     onUpdateOdometer: () -> Unit,
+    onSetUpSpecs: () -> Unit,
     onOpenCategory: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Nothing until the car has loaded. Cards that appear above the first visible item later
+    // would be pushed off the top of the list, because a lazy list keeps its first item in place.
+    if (car == null) return
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (car != null) {
-            item(key = "odometer") { OdometerCard(car, onUpdateOdometer) }
+        item(key = "odometer") { OdometerCard(car, onUpdateOdometer) }
+        if (car.specs.isEmpty) {
+            item(key = "specs") { SpecsPromptCard(onSetUpSpecs) }
         }
 
         item(key = "title") {
@@ -279,6 +293,26 @@ private fun CategoryCard(cat: CategoryStatus, onClick: () -> Unit) {
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+/** Shown while a car has no specs at all: until then its parts list has everything in it. */
+@Composable
+private fun SpecsPromptCard(onSetUp: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.specs_prompt_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.specs_prompt_text), style = MaterialTheme.typography.bodyMedium)
+            // A filled button: the tonal one has the same colour as this card.
+            Button(onClick = onSetUp) {
+                Icon(Icons.Default.Tune, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.specs_prompt_button))
+            }
         }
     }
 }

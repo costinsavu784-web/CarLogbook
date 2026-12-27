@@ -2,6 +2,7 @@ package com.carlogbook.app.domain
 
 import android.content.res.Resources
 import com.carlogbook.app.R
+import com.carlogbook.app.data.CarSpecs
 import com.carlogbook.app.data.ComponentPlacement
 import com.carlogbook.app.data.Service
 
@@ -11,15 +12,20 @@ import com.carlogbook.app.data.Service
  * Aliases are older or alternative spellings that mean the same thing.
  * [wears] is true for things used up over km or time (oil, pads, belts) and false for things that
  * simply work until they fail (sensors, pumps, alternator), which have no "life" to show.
+ * [needs] says which cars have it, checked against the car's specs by [Fitment].
  */
 data class Component(
     val name: String,
     val aliases: List<String> = emptyList(),
     val wears: Boolean = true,
-    val nameRes: Int = 0
+    val nameRes: Int = 0,
+    val needs: Needs = Needs.ANY
 ) {
     /** Translated label, or the raw name for user-added components. */
     val displayName: String get() = Catalog.displayName(this)
+
+    /** False when the car's specs rule this part out. User-added components always fit. */
+    fun fits(specs: CarSpecs): Boolean = Fitment.fits(needs, specs)
 
     /** True if a logged job name refers to this component, in any language we ship. */
     fun matches(jobName: String): Boolean {
@@ -61,32 +67,40 @@ object Catalog {
 
     const val OTHER_ID = "other"
 
-    private fun c(name: String, res: Int, aliases: List<String> = emptyList()) = Component(name, aliases, true, res)
-    private fun f(name: String, res: Int, aliases: List<String> = emptyList()) = Component(name, aliases, false, res)
+    private fun c(name: String, res: Int, aliases: List<String> = emptyList(), needs: Needs = Needs.ANY) =
+        Component(name, aliases, true, res, needs)
+    private fun f(name: String, res: Int, aliases: List<String> = emptyList(), needs: Needs = Needs.ANY) =
+        Component(name, aliases, false, res, needs)
 
     val categories: List<Category> = listOf(
         Category("engine", R.string.cat_engine, listOf(
-            c("Engine oil", R.string.comp_engine_oil, listOf("Oil change", "Oil")),
-            c("Oil filter", R.string.comp_oil_filter),
-            c("Air filter", R.string.comp_air_filter),
-            c("Fuel filter", R.string.comp_fuel_filter),
-            c("Spark plugs", R.string.comp_spark_plugs),
-            c("Glow plugs", R.string.comp_glow_plugs),
-            c("Timing belt", R.string.comp_timing_belt),
-            c("Timing chain", R.string.comp_timing_chain),
-            c("Auxiliary belt", R.string.comp_aux_belt, listOf("Serpentine belt", "Drive belt")),
+            c("Engine oil", R.string.comp_engine_oil, listOf("Oil change", "Oil"), Needs.ENGINE),
+            c("Oil filter", R.string.comp_oil_filter, needs = Needs.ENGINE),
+            c("Air filter", R.string.comp_air_filter, needs = Needs.ENGINE),
+            c("Fuel filter", R.string.comp_fuel_filter, needs = Needs.ENGINE),
+            c("LPG filters", R.string.comp_lpg_filters, listOf("LPG filter"), Needs.LPG),
+            c("CNG filter", R.string.comp_cng_filter, listOf("CNG filters"), Needs.CNG),
+            c("Spark plugs", R.string.comp_spark_plugs, needs = Needs.SPARK_IGNITION),
+            c("Glow plugs", R.string.comp_glow_plugs, needs = Needs.DIESEL),
+            c("Timing belt", R.string.comp_timing_belt, needs = Needs.TIMING_BELT),
+            c("Timing chain", R.string.comp_timing_chain, needs = Needs.TIMING_CHAIN),
+            c("Auxiliary belt", R.string.comp_aux_belt, listOf("Serpentine belt", "Drive belt"), Needs.ENGINE),
             c("Coolant", R.string.comp_coolant, listOf("Antifreeze")),
-            f("Thermostat", R.string.comp_thermostat),
+            f("Thermostat", R.string.comp_thermostat, needs = Needs.ENGINE),
             f("Water pump", R.string.comp_water_pump),
-            f("Turbocharger", R.string.comp_turbo, listOf("Turbo")),
+            f("Turbocharger", R.string.comp_turbo, listOf("Turbo"), Needs.TURBO),
             f("Engine mounts", R.string.comp_engine_mounts),
-            f("Injectors", R.string.comp_injectors)
+            f("Injectors", R.string.comp_injectors, needs = Needs.ENGINE),
+            c("LPG tank", R.string.comp_lpg_tank, needs = Needs.LPG),
+            c("CNG tanks", R.string.comp_cng_tanks, listOf("CNG tank"), Needs.CNG)
         )),
         Category("brakes", R.string.cat_brakes, listOf(
             c("Brake pads (front)", R.string.comp_brake_pads_front),
-            c("Brake pads (rear)", R.string.comp_brake_pads_rear),
+            c("Brake pads (rear)", R.string.comp_brake_pads_rear, needs = Needs.REAR_DISCS),
             c("Brake discs (front)", R.string.comp_brake_discs_front, listOf("Brake discs")),
-            c("Brake discs (rear)", R.string.comp_brake_discs_rear),
+            c("Brake discs (rear)", R.string.comp_brake_discs_rear, needs = Needs.REAR_DISCS),
+            c("Brake shoes (rear)", R.string.comp_brake_shoes_rear, listOf("Brake shoes"), Needs.REAR_DRUMS),
+            c("Brake drums (rear)", R.string.comp_brake_drums_rear, listOf("Brake drums"), Needs.REAR_DRUMS),
             c("Brake fluid", R.string.comp_brake_fluid),
             f("Brake lines", R.string.comp_brake_lines, listOf("Brake hoses")),
             f("Handbrake", R.string.comp_handbrake, listOf("Parking brake"))
@@ -94,7 +108,9 @@ object Catalog {
         Category("suspension", R.string.cat_suspension, listOf(
             c("Shock absorbers (front)", R.string.comp_shocks_front),
             c("Shock absorbers (rear)", R.string.comp_shocks_rear),
-            f("Springs", R.string.comp_springs),
+            f("Springs", R.string.comp_springs, needs = Needs.STEEL_SPRINGS),
+            f("Air springs", R.string.comp_air_springs, listOf("Air suspension"), Needs.AIR_SPRINGS),
+            f("Air suspension compressor", R.string.comp_air_compressor, needs = Needs.AIR_SPRINGS),
             f("Control arms", R.string.comp_control_arms, listOf("Wishbones")),
             f("Ball joints", R.string.comp_ball_joints),
             f("Tie rod ends", R.string.comp_tie_rod_ends, listOf("Track rod ends")),
@@ -102,29 +118,30 @@ object Catalog {
             f("Bushings", R.string.comp_bushings),
             f("Wheel bearings", R.string.comp_wheel_bearings),
             c("Wheel alignment", R.string.comp_wheel_alignment, listOf("Alignment")),
-            c("Power steering fluid", R.string.comp_ps_fluid)
+            c("Power steering fluid", R.string.comp_ps_fluid, needs = Needs.HYDRAULIC_STEERING)
         )),
         Category("gearbox", R.string.cat_gearbox, listOf(
             c("Gearbox oil", R.string.comp_gearbox_oil, listOf("Transmission fluid", "Transmission oil")),
-            c("Clutch", R.string.comp_clutch),
-            f("Dual-mass flywheel", R.string.comp_dmf, listOf("Flywheel")),
-            c("Differential oil", R.string.comp_diff_oil),
+            c("Clutch", R.string.comp_clutch, needs = Needs.CLUTCH),
+            f("Dual-mass flywheel", R.string.comp_dmf, listOf("Flywheel"), Needs.CLUTCH),
+            c("Differential oil", R.string.comp_diff_oil, needs = Needs.SEPARATE_DIFF),
             f("Driveshafts", R.string.comp_driveshafts),
             f("CV boots", R.string.comp_cv_boots),
-            c("Transfer case oil", R.string.comp_transfer_oil)
+            c("Transfer case oil", R.string.comp_transfer_oil, needs = Needs.TRANSFER_CASE)
         )),
         Category("tyres", R.string.cat_tyres, listOf(
             c("Tyres (front)", R.string.comp_tyres_front, listOf("Tyres", "Tires")),
             c("Tyres (rear)", R.string.comp_tyres_rear),
             c("Tyre rotation", R.string.comp_tyre_rotation, listOf("Tire rotation")),
             c("Wheel balancing", R.string.comp_wheel_balancing),
-            f("Spare tyre", R.string.comp_spare_tyre)
+            f("Spare tyre", R.string.comp_spare_tyre, needs = Needs.SPARE_WHEEL)
         )),
         Category("electrical", R.string.cat_electrical, listOf(
             c("Battery", R.string.comp_battery),
-            f("Alternator", R.string.comp_alternator),
-            f("Starter motor", R.string.comp_starter),
-            f("Headlight bulbs", R.string.comp_bulbs),
+            f("Traction battery", R.string.comp_traction_battery, listOf("High-voltage battery", "Hybrid battery"), Needs.TRACTION_BATTERY),
+            f("Alternator", R.string.comp_alternator, needs = Needs.ALTERNATOR),
+            f("Starter motor", R.string.comp_starter, needs = Needs.ENGINE),
+            f("Headlight bulbs", R.string.comp_bulbs, needs = Needs.BULBS),
             c("Wiper blades", R.string.comp_wipers),
             c("Key battery", R.string.comp_key_battery)
         )),
@@ -135,12 +152,12 @@ object Catalog {
             f("Heater", R.string.comp_heater)
         )),
         Category("exhaust", R.string.cat_exhaust, listOf(
-            f("Exhaust", R.string.comp_exhaust),
-            f("Catalytic converter", R.string.comp_cat),
-            f("Diesel particulate filter", R.string.comp_dpf, listOf("DPF")),
-            f("EGR valve", R.string.comp_egr),
-            f("Lambda sensor", R.string.comp_lambda, listOf("Oxygen sensor")),
-            c("AdBlue", R.string.comp_adblue)
+            f("Exhaust", R.string.comp_exhaust, needs = Needs.ENGINE),
+            f("Catalytic converter", R.string.comp_cat, needs = Needs.ENGINE),
+            f("Diesel particulate filter", R.string.comp_dpf, listOf("DPF"), Needs.DIESEL),
+            f("EGR valve", R.string.comp_egr, needs = Needs.ENGINE),
+            f("Lambda sensor", R.string.comp_lambda, listOf("Oxygen sensor"), Needs.ENGINE),
+            c("AdBlue", R.string.comp_adblue, needs = Needs.DIESEL_ADBLUE)
         )),
         Category("body", R.string.cat_body, listOf(
             c("Service inspection", R.string.comp_service_inspection, listOf("Inspection", "Service")),
@@ -186,6 +203,17 @@ object Catalog {
 
     /** Translated labels of every built-in component, for the quick-pick suggestions. */
     val allComponentNames: List<String> get() = builtIn.map { it.displayName }
+
+    // ---- Fitment -------------------------------------------------------------------------------
+
+    /** Built-in components a car with these specs does not have. */
+    fun leftOut(specs: CarSpecs): List<Component> = builtIn.filter { !it.fits(specs) }
+
+    /** Of [leftOut], the ones a car without specs would list: what the answers took away. */
+    fun removedBy(specs: CarSpecs): List<Component> = leftOut(specs).filter { it.fits(CarSpecs()) }
+
+    /** Components only some cars have (LPG filters, drum brakes, air springs) that these specs add. */
+    fun addedBy(specs: CarSpecs): List<Component> = builtIn.filter { !it.fits(CarSpecs()) && it.fits(specs) }
 
     // ---- Lookup --------------------------------------------------------------------------------
 
@@ -252,18 +280,30 @@ object Catalog {
     /**
      * Status of every category for one car. Jobs that match no component (built-in or placed)
      * are collected in an "Other" category, which is only present when it is not empty.
+     *
+     * With [specs], components the car does not have are left out, unless something has been
+     * logged for them, and categories left empty disappear. Null [specs] lists everything.
      */
     fun status(
         upcoming: List<Upcoming>,
         services: List<Service>,
-        placements: List<ComponentPlacement> = emptyList()
+        placements: List<ComponentPlacement> = emptyList(),
+        specs: CarSpecs? = null
     ): List<CategoryStatus> {
-        val cats = categoriesWith(placements)
-        val allComponents = cats.flatMap { it.components }
-
         val latestByJob = services
             .groupBy { it.jobName.trim().lowercase() }
             .mapValues { (_, list) -> list.maxWith(compareBy({ it.dateEpochDay }, { it.odometerKm }, { it.id })) }
+
+        val cats = categoriesWith(placements).let { all ->
+            if (specs == null) {
+                all
+            } else {
+                fun logged(comp: Component) = latestByJob.values.any { comp.matches(it.jobName) }
+                all.map { cat -> cat.copy(components = cat.components.filter { it.fits(specs) || logged(it) }) }
+                    .filter { it.components.isNotEmpty() }
+            }
+        }
+        val allComponents = cats.flatMap { it.components }
 
         fun statusFor(component: Component): ComponentStatus {
             val matchingUpcoming = upcoming.filter { component.matches(it.jobName) }

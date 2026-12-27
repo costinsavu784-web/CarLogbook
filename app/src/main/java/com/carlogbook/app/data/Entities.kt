@@ -6,7 +6,10 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import java.time.LocalDate
 
-/** One vehicle. Each car has its own odometer and its own warning thresholds. */
+/**
+ * One vehicle. Each car has its own odometer and its own warning thresholds.
+ * The fields from [fuel] on are its technical specs (see [CarSpecs]); null means "don't know".
+ */
 @Entity(tableName = "cars")
 data class Car(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -17,7 +20,19 @@ data class Car(
     val currentOdometerKm: Int = 0,
     val lastOdometerUpdateDay: Long = LocalDate.now().toEpochDay(),
     val warnBeforeKm: Int = 1000,
-    val warnBeforeDays: Int = 14
+    val warnBeforeDays: Int = 14,
+    val fuel: Fuel? = null,
+    val hybrid: Hybrid? = null,
+    val turbo: Boolean? = null,
+    val timingDrive: TimingDrive? = null,
+    val adBlue: Boolean? = null,
+    val gearbox: Gearbox? = null,
+    val drivetrain: Drivetrain? = null,
+    val rearBrakes: RearBrakes? = null,
+    val powerSteering: PowerSteering? = null,
+    val suspension: Suspension? = null,
+    val headlights: Headlights? = null,
+    val spareWheel: Boolean? = null
 )
 
 /**

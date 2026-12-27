@@ -13,7 +13,7 @@
     <string name="retry">Riprova</string>
     <string name="add_service">Aggiungi intervento</string>
     <string name="add_car">Aggiungi auto</string>
-    <string name="edit_car">Modifica auto</string>
+    <string name="car_settings">Impostazioni auto</string>
     <string name="history">Storico</string>
     <string name="overview">Panoramica</string>
     <string name="notes_optional">Note (facoltative)</string>
@@ -47,6 +47,82 @@
     <string name="days_before">giorni prima</string>
     <string name="save_car">Salva auto</string>
     <string name="delete_this_car">Elimina questa auto</string>
+    <string name="section_car">Auto</string>
+    <string name="section_reminders">Promemoria</string>
+
+    <!-- New-car wizard -->
+    <string name="wizard_step">Passo %1$d di %2$d</string>
+    <string name="next">Avanti</string>
+    <string name="wizard_car_intro">Dai all’auto un nome che riconosci. Marca, modello e anno sono facoltativi.</string>
+    <string name="wizard_engine_intro">Le risposte decidono quali componenti l’app elenca per questa auto, per esempio candele o candelette. Scegli “Non so” se non sei sicuro: quella risposta non nasconde mai niente.</string>
+    <string name="wizard_transmission_intro">Per esempio: niente frizione su un automatico, niente olio ripartitore senza trazione integrale.</string>
+    <string name="wizard_chassis_intro">Per esempio: i freni a tamburo hanno ganasce invece delle pastiglie, e i fari LED non hanno lampadine da cambiare.</string>
+    <string name="wizard_summary_intro">Ecco cosa l’app elencherà per questa auto. Puoi cambiare ogni risposta più tardi in Impostazioni auto.</string>
+    <string name="wizard_answer_all">Rispondi a ogni domanda per andare avanti. Anche “Non so” è una risposta.</string>
+
+    <!-- Car specs -->
+    <string name="specs_prompt_title">Com’è fatta questa auto?</string>
+    <string name="specs_prompt_text">Indica motore, cambio e trazione: l’elenco componenti lascerà fuori ciò che l’auto non ha, come le candele su un diesel.</string>
+    <string name="specs_prompt_button">Imposta</string>
+    <string name="specs_engine">Motore</string>
+    <string name="specs_transmission">Cambio e trazione</string>
+    <string name="specs_chassis">Freni, sospensioni e dotazioni</string>
+    <string name="spec_dont_know">Non so</string>
+    <string name="spec_yes">Sì</string>
+    <string name="spec_no">No</string>
+    <string name="spec_fuel">Alimentazione</string>
+    <string name="fuel_petrol">Benzina</string>
+    <string name="fuel_diesel">Diesel</string>
+    <string name="fuel_lpg">GPL</string>
+    <string name="fuel_cng">Metano</string>
+    <string name="fuel_electric">Elettrica</string>
+    <string name="spec_hybrid">Ibrida</string>
+    <string name="hybrid_mild">Mild hybrid (48 V)</string>
+    <string name="hybrid_full">Full hybrid</string>
+    <string name="hybrid_plug_in">Ibrida plug-in</string>
+    <string name="spec_turbo">Turbo</string>
+    <string name="turbo_no">No (aspirato)</string>
+    <string name="spec_timing">Distribuzione</string>
+    <string name="spec_timing_hint">Lo dice il libretto dei tagliandi, oppure un ricambista dal codice motore.</string>
+    <string name="timing_belt">A cinghia</string>
+    <string name="timing_chain">A catena</string>
+    <string name="spec_adblue">AdBlue</string>
+    <string name="spec_adblue_hint">Un tappo blu accanto al bocchettone del gasolio o nel bagagliaio.</string>
+    <string name="spec_gearbox">Cambio</string>
+    <string name="spec_gearbox_hint">Un automatico con convertitore di coppia non ha una frizione da sostituire. Un robotizzato sì.</string>
+    <string name="gearbox_manual">Manuale</string>
+    <string name="gearbox_automatic">Automatico</string>
+    <string name="gearbox_dual_clutch">Doppia frizione (DSG, DCT)</string>
+    <string name="gearbox_cvt">CVT</string>
+    <string name="gearbox_amt">Robotizzato</string>
+    <string name="spec_drivetrain">Trazione</string>
+    <string name="drive_fwd">Anteriore</string>
+    <string name="drive_rwd">Posteriore</string>
+    <string name="drive_awd">Integrale (4x4)</string>
+    <string name="spec_rear_brakes">Freni posteriori</string>
+    <string name="rear_discs">A disco</string>
+    <string name="rear_drums">A tamburo</string>
+    <string name="spec_power_steering">Servosterzo</string>
+    <string name="spec_power_steering_hint">Il servosterzo idraulico ha un serbatoio dell’olio nel vano motore.</string>
+    <string name="steering_electric">Elettrico</string>
+    <string name="steering_hydraulic">Idraulico</string>
+    <string name="spec_suspension">Molle</string>
+    <string name="suspension_steel">Molle in acciaio</string>
+    <string name="suspension_air_rear">Pneumatiche dietro</string>
+    <string name="suspension_air_all">Pneumatiche davanti e dietro</string>
+    <string name="spec_headlights">Fari</string>
+    <string name="headlights_halogen">Alogeni</string>
+    <string name="headlights_xenon">Xeno</string>
+    <string name="headlights_led">LED</string>
+    <string name="spec_spare_wheel">Ruota di scorta</string>
+    <string name="spare_no">No (kit o run-flat)</string>
+
+    <!-- Parts list summary -->
+    <string name="parts_list">Elenco componenti</string>
+    <string name="parts_list_all">Niente è escluso: l’app elenca tutti i componenti che conosce.</string>
+    <string name="parts_list_added">Aggiunti per questa auto</string>
+    <string name="parts_list_removed">Non presenti su questa auto</string>
+    <string name="parts_list_history_note">Un componente che hai già registrato resta nell’elenco, qualunque siano le risposte.</string>
 
     <!-- Car screen -->
     <string name="send_reminders_now">Invia ora i promemoria in scadenza</string>
@@ -97,6 +173,7 @@
     <string name="component_name">Nome componente</string>
     <string name="component_name_hint">Per esempio: Intercooler</string>
     <string name="component_exists">Esiste già un componente con questo nome.</string>
+    <string name="component_left_out">Le impostazioni di questa auto escludono questo componente. Cambiale in Impostazioni auto per elencarlo.</string>
     <string name="wears_out">Si usura</string>
     <string name="wears_out_yes">Si consuma con i km o il tempo, come olio o pastiglie. Mostra la barra di durata.</string>
     <string name="wears_out_no">Funziona finché non si guasta, come un sensore. Nessuna barra di durata.</string>
@@ -303,4 +380,13 @@
     <string name="comp_windscreen">Parabrezza</string>
     <string name="comp_washer_fluid">Liquido lavavetri</string>
     <string name="comp_rust_protection">Trattamento antiruggine</string>
+    <string name="comp_lpg_filters">Filtri GPL</string>
+    <string name="comp_lpg_tank">Serbatoio GPL</string>
+    <string name="comp_cng_filter">Filtro metano</string>
+    <string name="comp_cng_tanks">Bombole metano</string>
+    <string name="comp_brake_shoes_rear">Ganasce freni (posteriori)</string>
+    <string name="comp_brake_drums_rear">Tamburi freni (posteriori)</string>
+    <string name="comp_air_springs">Molle pneumatiche</string>
+    <string name="comp_air_compressor">Compressore sospensioni</string>
+    <string name="comp_traction_battery">Batteria di trazione</string>
 </resources>

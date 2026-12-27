@@ -51,7 +51,7 @@ fun CarsScreen(
     vm: MainViewModel,
     onOpenCar: (Long) -> Unit,
     onAddCar: () -> Unit,
-    onEditCar: (Long) -> Unit,
+    onCarSettings: (Long) -> Unit,
     onBackup: () -> Unit,
     onSettings: () -> Unit
 ) {
@@ -115,7 +115,7 @@ fun CarsScreen(
                     CarCard(
                         car = car,
                         onOpen = { onOpenCar(car.id) },
-                        onEdit = { onEditCar(car.id) }
+                        onEdit = { onCarSettings(car.id) }
                     )
                 }
             }
@@ -150,7 +150,7 @@ private fun CarCard(car: Car, onOpen: () -> Unit, onEdit: () -> Unit) {
                 )
             }
             IconButton(onClick = onEdit) {
-                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_car))
+                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.car_settings))
             }
         }
     }

@@ -10,7 +10,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [Car::class, Service::class, ServicePart::class, MountedPart::class, ComponentPlacement::class, KnownProduct::class],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 abstract class CarDatabase : RoomDatabase() {
@@ -90,9 +90,26 @@ abstract class CarDatabase : RoomDatabase() {
                     context.applicationContext,
                     CarDatabase::class.java,
                     "carlogbook.db"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                ).addMigrations(*MIGRATIONS)
                     .build().also { instance = it }
             }
+
+        /**
+         * Version 8 stores the car's technical specs, which decide the parts it is listed with.
+         * Existing cars get null everywhere ("don't know"), so their parts list does not change.
+         */
+        private val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val textColumns = listOf(
+                    "fuel", "hybrid", "timingDrive", "gearbox", "drivetrain",
+                    "rearBrakes", "powerSteering", "suspension", "headlights"
+                )
+                for (column in textColumns) db.execSQL("ALTER TABLE `cars` ADD COLUMN `$column` TEXT")
+                for (column in listOf("turbo", "adBlue", "spareWheel")) {
+                    db.execSQL("ALTER TABLE `cars` ADD COLUMN `$column` INTEGER")
+                }
+            }
+        }
 
         /** Version 7 remembers barcodes the user has identified. */
         private val MIGRATION_6_7 = object : Migration(6, 7) {
@@ -166,6 +183,11 @@ abstract class CarDatabase : RoomDatabase() {
                 )
             }
         }
+
+        /** Every schema upgrade, oldest first. Internal so tests can open a database the same way. */
+        internal val MIGRATIONS: Array<Migration> = arrayOf(
+            MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8
+        )
     }
 }
 
