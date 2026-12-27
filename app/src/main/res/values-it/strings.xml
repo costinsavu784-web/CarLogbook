@@ -53,7 +53,15 @@
     <!-- New-car wizard -->
     <string name="wizard_step">Passo %1$d di %2$d</string>
     <string name="next">Avanti</string>
-    <string name="wizard_car_intro">Dai all’auto un nome che riconosci. Marca, modello e anno sono facoltativi.</string>
+    <string name="wizard_car_intro">Scegli l’auto dall’elenco, oppure inserisci tu i dati. Serve solo il nome.</string>
+    <string name="picker_title">Dall’elenco</string>
+    <string name="picker_hint">Scegliendo la motorizzazione, l’app risponde da sola a quasi tutte le domande sull’auto. Puoi comunque cambiare ogni risposta.</string>
+    <string name="picker_brand">Marca</string>
+    <string name="picker_model">Modello</string>
+    <string name="picker_version">Motorizzazione</string>
+    <string name="picker_applied">Risposte compilate da: %1$s</string>
+    <string name="picker_not_listed">La mia auto non è nell’elenco</string>
+    <string name="search_no_match">Nessun risultato</string>
     <string name="wizard_engine_intro">Le risposte decidono quali componenti l’app elenca per questa auto, per esempio candele o candelette. Scegli “Non so” se non sei sicuro: quella risposta non nasconde mai niente.</string>
     <string name="wizard_transmission_intro">Per esempio: niente frizione su un automatico, niente olio ripartitore senza trazione integrale.</string>
     <string name="wizard_chassis_intro">Per esempio: i freni a tamburo hanno ganasce invece delle pastiglie, e i fari LED non hanno lampadine da cambiare.</string>
@@ -77,7 +85,7 @@
     <string name="fuel_cng">Metano</string>
     <string name="fuel_electric">Elettrica</string>
     <string name="spec_hybrid">Ibrida</string>
-    <string name="hybrid_mild">Mild hybrid (48 V)</string>
+    <string name="hybrid_mild">Mild hybrid</string>
     <string name="hybrid_full">Full hybrid</string>
     <string name="hybrid_plug_in">Ibrida plug-in</string>
     <string name="spec_turbo">Turbo</string>

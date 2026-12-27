@@ -1,0 +1,1427 @@
+{
+  "_format": "engines: id -> {label, fuel, turbo, timing, hybrid, adBlue}. brands[].models[]: {id, name, gen, from, to, drive[], gearbox[], rearBrakes, steering, suspension, versions[]}. versions[]: {id, name, power, engine, and any model field or engine field as an override; null clears}. A one-entry list (drive, gearbox) fills the answer; several entries leave the question open. Only facts that are certain for that version are written down; anything else stays a question.",
+  "engines": {
+    "bmw-m43": {"label": "1.9 petrol (M43)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "bmw-4cyl-na": {"label": "4-cyl petrol (N42/N43/N45/N46)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "bmw-m54": {"label": "6-cyl petrol (M54)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "bmw-n52": {"label": "6-cyl petrol (N52/N53)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "bmw-n54-n55": {"label": "6-cyl turbo petrol (N54/N55)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "bmw-n13": {"label": "1.6 turbo petrol (N13)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "bmw-n20": {"label": "2.0 turbo petrol (N20)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b38": {"label": "1.5 turbo petrol (B38)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b38-mhev": {"label": "1.5 turbo petrol mild hybrid (B38)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "bmw-b38-phev": {"label": "1.5 turbo petrol plug-in hybrid (B38)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "bmw-b48": {"label": "2.0 turbo petrol (B48)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b48-mhev": {"label": "2.0 turbo petrol mild hybrid (B48)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "bmw-b48-phev": {"label": "2.0 turbo petrol plug-in hybrid (B48)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "bmw-b58": {"label": "3.0 turbo petrol (B58)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b58-phev": {"label": "3.0 turbo petrol plug-in hybrid (B58)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "bmw-m47": {"label": "2.0 diesel (M47)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "adBlue": false},
+    "bmw-m57": {"label": "3.0 diesel (M57)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "adBlue": false},
+    "bmw-n47": {"label": "2.0 diesel (N47)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "adBlue": false},
+    "bmw-n57": {"label": "3.0 diesel (N57)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b37": {"label": "1.5 diesel (B37)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b47": {"label": "2.0 diesel (B47)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b47-mhev": {"label": "2.0 diesel mild hybrid (B47)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "bmw-b57": {"label": "3.0 diesel (B57)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "bmw-b57-mhev": {"label": "3.0 diesel mild hybrid (B57)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "fiat-fire-1.1": {"label": "1.1 FIRE 8v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.2-8v": {"label": "1.2 FIRE 8v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.2-16v": {"label": "1.2 FIRE 16v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.4-8v": {"label": "1.4 FIRE 8v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.4-16v": {"label": "1.4 FIRE 16v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.4-tjet": {"label": "1.4 T-Jet turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "fiat-fire-1.4-multiair-turbo": {"label": "1.4 MultiAir turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "fiat-fire-1.2-lpg": {"label": "1.2 FIRE 8v petrol + LPG", "fuel": "LPG", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.4-lpg": {"label": "1.4 FIRE 8v petrol + LPG", "fuel": "LPG", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.4-tjet-lpg": {"label": "1.4 T-Jet turbo petrol + LPG", "fuel": "LPG", "turbo": true, "timing": "BELT"},
+    "fiat-fire-1.2-cng": {"label": "1.2 FIRE 8v petrol + CNG (Natural Power)", "fuel": "CNG", "turbo": false, "timing": "BELT"},
+    "fiat-fire-1.4-cng": {"label": "1.4 FIRE 8v petrol + CNG (Natural Power)", "fuel": "CNG", "turbo": false, "timing": "BELT"},
+    "fiat-torque-16v": {"label": "1.6 / 1.8 16v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "fiat-twinair": {"label": "0.9 TwinAir turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "fiat-twinair-cng": {"label": "0.9 TwinAir turbo petrol + CNG", "fuel": "CNG", "turbo": true, "timing": "CHAIN"},
+    "fiat-etorq-1.6": {"label": "1.6 E.torQ petrol", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "fiat-firefly-1.0-hybrid": {"label": "1.0 FireFly petrol mild hybrid", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "MILD"},
+    "fiat-firefly-1.0-turbo": {"label": "1.0 FireFly turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "fiat-firefly-1.3-turbo": {"label": "1.3 FireFly turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "fiat-1.5-hybrid": {"label": "1.5 turbo petrol mild hybrid", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "fiat-mjet-1.3": {"label": "1.3 Multijet diesel", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "fiat-mjet-1.6": {"label": "1.6 Multijet diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "fiat-mjet-1.9": {"label": "1.9 JTD / Multijet diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "fiat-mjet-2.0": {"label": "2.0 Multijet diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "stellantis-1.2-hybrid": {"label": "1.2 turbo petrol mild hybrid (2023–)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "vw-1.0-8v": {"label": "1.0 8v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "vw-1.4-16v": {"label": "1.4 16v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "vw-1.2-3cyl": {"label": "1.2 3-cyl petrol (6v / 12v)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "vw-1.6-8v": {"label": "1.6 8v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "vw-1.8t": {"label": "1.8 20v turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "vw-2.0-8v": {"label": "2.0 8v petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "vw-2.0-fsi": {"label": "2.0 FSI petrol", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "vw-2.0-tfsi-ea113": {"label": "2.0 TFSI turbo petrol (EA113)", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "vw-ea111-tsi": {"label": "1.2 / 1.4 TSI turbo petrol (EA111, to 2014)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "vw-ea111-tsi-cng": {"label": "1.4 TSI turbo petrol + CNG (EcoFuel)", "fuel": "CNG", "turbo": true, "timing": "CHAIN"},
+    "vw-ea211-mpi": {"label": "1.0 MPI petrol (EA211)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "vw-ea211-mpi-cng": {"label": "1.0 MPI petrol + CNG", "fuel": "CNG", "turbo": false, "timing": "BELT"},
+    "vw-ea211-tsi": {"label": "1.0 / 1.2 / 1.4 / 1.5 TSI turbo petrol (EA211)", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "vw-ea211-etsi": {"label": "1.0 / 1.5 eTSI turbo petrol mild hybrid", "fuel": "PETROL", "turbo": true, "timing": "BELT", "hybrid": "MILD"},
+    "vw-ea211-tgi": {"label": "1.0 / 1.4 / 1.5 TGI turbo petrol + CNG", "fuel": "CNG", "turbo": true, "timing": "BELT"},
+    "vw-ea211-phev": {"label": "1.4 / 1.5 TSI turbo petrol plug-in hybrid", "fuel": "PETROL", "turbo": true, "timing": "BELT", "hybrid": "PLUG_IN"},
+    "vw-ea888": {"label": "1.8 / 2.0 TSI turbo petrol (EA888)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "vw-vr6": {"label": "VR6 petrol", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "vw-sdi": {"label": "1.7 / 1.9 SDI diesel (no turbo)", "fuel": "DIESEL", "turbo": false, "timing": "BELT", "adBlue": false},
+    "vw-1.4-tdi-pd": {"label": "1.4 TDI 3-cyl diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "vw-1.9-tdi": {"label": "1.9 TDI diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "vw-2.0-tdi-pd": {"label": "2.0 TDI diesel (pump injectors, to 2010)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "vw-2.5-v6-tdi": {"label": "2.5 V6 TDI diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "vw-ea189": {"label": "1.2 / 1.6 / 2.0 TDI common rail diesel (EA189, 2008–2015)", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "vw-ea288": {"label": "1.4 / 1.6 / 2.0 TDI diesel (EA288, 2012–2020)", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "vw-ea288-evo": {"label": "2.0 TDI diesel (EA288 evo, 2019–)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": true},
+    "toy-1kr": {"label": "1.0 VVT-i 3-cyl petrol (1KR)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-sz-nz": {"label": "1.0 / 1.3 / 1.5 VVT-i petrol (SZ / NZ)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-1nr-2nr": {"label": "1.33 / 1.5 Dual VVT-i petrol (NR)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-zz": {"label": "1.4 / 1.6 / 1.8 VVT-i petrol (ZZ)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-zr": {"label": "1.6 / 1.8 / 2.0 Valvematic petrol (ZR)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-az": {"label": "1.8 / 2.0 VVT-i petrol (ZZ / AZ)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-m15a": {"label": "1.5 Dynamic Force 3-cyl petrol (M15A)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "toy-8nr": {"label": "1.2 turbo petrol (8NR)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "toy-hybrid-1.5-nz": {"label": "1.5 hybrid petrol (1NZ-FXE)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "toy-hybrid-1.5-m15": {"label": "1.5 hybrid petrol 3-cyl (M15A)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "toy-hybrid-1.8": {"label": "1.8 hybrid petrol (2ZR-FXE)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "toy-hybrid-2.0": {"label": "2.0 hybrid petrol (M20A)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "toy-hybrid-2.5": {"label": "2.5 hybrid petrol (2AR / A25A)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "toy-phev": {"label": "Plug-in hybrid petrol (1.8 / 2.0 / 2.5)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "toy-1nd": {"label": "1.4 D-4D diesel (1ND)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "toy-1cd": {"label": "2.0 D-4D diesel (1CD)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "toy-ad": {"label": "2.0 / 2.2 D-4D diesel (1AD / 2AD)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "toy-bmw-diesel": {"label": "1.6 / 2.0 D-4D diesel (BMW-built, 2014–2018)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "psa-dv4": {"label": "1.4 HDi diesel (DV4)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "ren-d7f": {"label": "1.2 8v petrol (D7F)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ren-d4f": {"label": "1.2 16v petrol (D4F)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ren-d4f-lpg": {"label": "1.2 16v petrol + LPG (D4F)", "fuel": "LPG", "turbo": false, "timing": "BELT"},
+    "ren-d4ft": {"label": "1.2 TCe turbo petrol (D4Ft)", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "ren-k4j-k4m": {"label": "1.4 / 1.6 16v petrol (K4J / K4M)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ren-f4r": {"label": "2.0 16v petrol (F4R)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ren-f4rt": {"label": "2.0 turbo petrol (F4Rt)", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "ren-h4bt": {"label": "0.9 TCe turbo petrol 3-cyl (H4Bt)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "ren-h4bt-lpg": {"label": "0.9 TCe turbo petrol + LPG", "fuel": "LPG", "turbo": true, "timing": "CHAIN"},
+    "ren-h5ft": {"label": "1.2 TCe turbo petrol (H5Ft)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "ren-h4d": {"label": "1.0 SCe petrol 3-cyl (H4D)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "ren-h4dt": {"label": "1.0 TCe turbo petrol 3-cyl (H4Dt)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "ren-h4dt-lpg": {"label": "1.0 TCe turbo petrol + LPG (ECO-G)", "fuel": "LPG", "turbo": true, "timing": "CHAIN"},
+    "ren-h5h": {"label": "1.3 TCe turbo petrol (H5H)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "ren-h5h-mhev": {"label": "1.3 TCe turbo petrol mild hybrid", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "MILD"},
+    "ren-etech": {"label": "1.6 E-Tech full hybrid petrol", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "ren-etech-phev": {"label": "1.6 E-Tech plug-in hybrid petrol", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "ren-etech-1.2": {"label": "1.2 E-Tech full hybrid turbo petrol 3-cyl", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "FULL"},
+    "ren-k9k": {"label": "1.5 dCi diesel (K9K, to 2018)", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "ren-k9k-blue": {"label": "1.5 Blue dCi diesel (K9K, 2018–)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": true},
+    "ren-f9q": {"label": "1.9 dCi diesel (F9Q)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "ren-m9r": {"label": "2.0 dCi diesel (M9R)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "ren-r9m": {"label": "1.6 dCi diesel (R9M)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "ren-r9n-blue": {"label": "1.7 Blue dCi diesel (R9N)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "adBlue": true},
+    "psa-tu-8v": {"label": "1.1 / 1.4 8v petrol (TU)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "psa-16v": {"label": "1.4 / 1.6 16v petrol (ET3 / TU5)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "psa-ew10": {"label": "2.0 16v petrol (EW10)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "psa-ep-vti": {"label": "1.4 / 1.6 VTi petrol (EP)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "psa-ep-thp": {"label": "1.6 THP turbo petrol (EP)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "psa-eb-na": {"label": "1.0 / 1.2 PureTech petrol 3-cyl (no turbo)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "psa-eb-turbo": {"label": "1.2 PureTech turbo petrol 3-cyl (2014–2023)", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "psa-phev": {"label": "1.6 turbo petrol plug-in hybrid", "fuel": "PETROL", "turbo": true, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "psa-dv6": {"label": "1.6 HDi / e-HDi diesel (DV6, to 2014)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "psa-dv6-bluehdi": {"label": "1.6 BlueHDi diesel (2014–2019)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": true},
+    "psa-dv5": {"label": "1.5 BlueHDi diesel (DV5, 2017–)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": true},
+    "psa-dw10": {"label": "2.0 HDi diesel (DW10, to 2014)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "psa-dw10-hybrid4": {"label": "2.0 HDi diesel full hybrid (HYbrid4)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "hybrid": "FULL", "adBlue": false},
+    "psa-dw10-bluehdi": {"label": "2.0 BlueHDi diesel (2014–)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": true},
+    "ford-sigma": {"label": "1.2 / 1.25 / 1.4 / 1.6 16v petrol (Duratec / Ti-VCT)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ford-sigma-lpg": {"label": "1.4 16v petrol + LPG", "fuel": "LPG", "turbo": false, "timing": "BELT"},
+    "ford-1.3-ohv": {"label": "1.3 8v petrol (Duratec 8v)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "ford-zetec-e": {"label": "1.8 / 2.0 16v petrol (Zetec-E)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ford-duratec-he": {"label": "1.8 / 2.0 16v petrol (Duratec HE)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "ford-1.0-tivct": {"label": "1.0 Ti-VCT petrol 3-cyl (no turbo)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "ford-1.1-tivct": {"label": "1.1 Ti-VCT petrol 3-cyl (no turbo)", "fuel": "PETROL", "turbo": false},
+    "ford-1.0-ecoboost": {"label": "1.0 EcoBoost turbo petrol 3-cyl", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "ford-1.0-ecoboost-mhev": {"label": "1.0 EcoBoost turbo petrol mild hybrid", "fuel": "PETROL", "turbo": true, "hybrid": "MILD"},
+    "ford-ecoboost-1.5-1.6": {"label": "1.5 / 1.6 EcoBoost turbo petrol", "fuel": "PETROL", "turbo": true},
+    "ford-ecoboost-2.0-2.3": {"label": "2.0 / 2.3 EcoBoost turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "ford-2.5-turbo": {"label": "2.5 turbo petrol 5-cyl", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "ford-hybrid": {"label": "2.0 / 2.5 full hybrid petrol", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "FULL"},
+    "ford-phev": {"label": "2.5 plug-in hybrid petrol", "fuel": "PETROL", "turbo": false, "timing": "CHAIN", "hybrid": "PLUG_IN"},
+    "ford-1.4-tdci": {"label": "1.4 TDCi diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "ford-1.6-tdci": {"label": "1.6 TDCi diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "ford-1.5-tdci": {"label": "1.5 TDCi diesel (2014–2018)", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "ford-1.5-ecoblue": {"label": "1.5 EcoBlue diesel (2018–)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": true},
+    "ford-1.8-tdci": {"label": "1.8 TDDi / TDCi diesel", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "ford-2.0-tdci": {"label": "2.0 TDCi diesel (2004–2014)", "fuel": "DIESEL", "turbo": true, "timing": "BELT", "adBlue": false},
+    "ford-2.0-tdci-e6": {"label": "2.0 TDCi diesel (2014–2018)", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "ford-duratorq": {"label": "2.0 / 2.2 TDCi diesel (Duratorq)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "adBlue": false},
+    "ford-2.0-ecoblue": {"label": "2.0 EcoBlue diesel (2018–)", "fuel": "DIESEL", "turbo": true, "adBlue": true},
+    "ford-2.0-ecoblue-mhev": {"label": "2.0 EcoBlue diesel mild hybrid", "fuel": "DIESEL", "turbo": true, "hybrid": "MILD", "adBlue": true},
+    "opel-family0": {"label": "1.0 / 1.2 / 1.4 Ecotec petrol (timing chain family)", "fuel": "PETROL", "turbo": false, "timing": "CHAIN"},
+    "opel-family0-lpg": {"label": "1.2 / 1.4 Ecotec petrol + LPG (GPL Tech)", "fuel": "LPG", "turbo": false, "timing": "CHAIN"},
+    "opel-family1": {"label": "1.4 / 1.6 / 1.8 16v Ecotec petrol (timing belt family)", "fuel": "PETROL", "turbo": false, "timing": "BELT"},
+    "opel-family1-turbo": {"label": "1.6 / 2.0 Turbo petrol", "fuel": "PETROL", "turbo": true, "timing": "BELT"},
+    "opel-1.4t": {"label": "1.4 Turbo petrol (A14NET)", "fuel": "PETROL", "turbo": true, "timing": "CHAIN"},
+    "opel-1.4t-lpg": {"label": "1.4 Turbo petrol + LPG", "fuel": "LPG", "turbo": true, "timing": "CHAIN"},
+    "opel-sidi-turbo": {"label": "1.0 / 1.4 / 1.6 Turbo SIDI petrol (2013–2020)", "fuel": "PETROL", "turbo": true},
+    "opel-1.7-cdti": {"label": "1.7 DTI / CDTI diesel", "fuel": "DIESEL", "turbo": true},
+    "opel-2.0-dti": {"label": "2.0 / 2.2 DTI diesel", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN", "adBlue": false},
+    "opel-1.6-cdti": {"label": "1.6 CDTI diesel (2013–2019)", "fuel": "DIESEL", "turbo": true, "timing": "CHAIN"},
+    "opel-2.0-cdti": {"label": "2.0 CDTI diesel (2008–2017)", "fuel": "DIESEL", "turbo": true, "timing": "BELT"},
+    "electric": {"label": "Electric motor", "fuel": "ELECTRIC"}
+  },
+  "brands": [
+    {"id": "bmw", "name": "BMW", "models": [
+      {"id": "1-e87", "name": "1 Series", "gen": "E81/E82/E87/E88", "from": 2004, "to": 2011,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "suspension": "STEEL", "versions": [
+        {"id": "116i-118i-120i", "name": "116i / 118i / 120i", "power": "115–170 hp", "engine": "bmw-4cyl-na"},
+        {"id": "130i", "name": "130i", "power": "265 hp", "engine": "bmw-n52"},
+        {"id": "135i", "name": "135i", "power": "306 hp", "engine": "bmw-n54-n55"},
+        {"id": "118d-120d-m47", "name": "118d / 120d (2004–2007)", "power": "122–163 hp", "engine": "bmw-m47"},
+        {"id": "116d-123d-n47", "name": "116d / 118d / 120d / 123d (2007–2011)", "power": "116–204 hp", "engine": "bmw-n47"}
+      ]},
+      {"id": "1-f20", "name": "1 Series", "gen": "F20/F21", "from": 2011, "to": 2019,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "114i-118i-n13", "name": "114i / 116i / 118i (2011–2015)", "power": "102–170 hp", "engine": "bmw-n13"},
+        {"id": "116i-118i-b38", "name": "116i / 118i (2015–2019)", "power": "109–136 hp", "engine": "bmw-b38"},
+        {"id": "120i-b48", "name": "120i (2015–2019)", "power": "184 hp", "engine": "bmw-b48"},
+        {"id": "125i-n20", "name": "125i (2012–2015)", "power": "218 hp", "engine": "bmw-n20"},
+        {"id": "125i-b48", "name": "125i (2015–2019)", "power": "224 hp", "engine": "bmw-b48"},
+        {"id": "m135i", "name": "M135i (2012–2016)", "power": "320–326 hp", "engine": "bmw-n54-n55", "drive": ["RWD", "AWD"]},
+        {"id": "m140i", "name": "M140i (2016–2019)", "power": "340 hp", "engine": "bmw-b58", "drive": ["RWD", "AWD"]},
+        {"id": "114d-125d-n47", "name": "114d / 116d / 118d / 120d / 125d (2011–2015)", "power": "95–218 hp", "engine": "bmw-n47"},
+        {"id": "116d-b37", "name": "116d (2015–2019)", "power": "116 hp", "engine": "bmw-b37"},
+        {"id": "118d-125d-b47", "name": "118d / 120d / 125d (2015–2019)", "power": "150–224 hp", "engine": "bmw-b47"},
+        {"id": "120d-xdrive-b47", "name": "118d / 120d xDrive (2015–2019)", "power": "150–190 hp", "engine": "bmw-b47", "drive": ["AWD"]}
+      ]},
+      {"id": "1-f40", "name": "1 Series", "gen": "F40", "from": 2019, "to": 2024,
+       "drive": ["FWD"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "116i-118i", "name": "116i / 118i", "power": "109–140 hp", "engine": "bmw-b38", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "120i-128ti", "name": "120i / 128ti", "power": "178–265 hp", "engine": "bmw-b48", "gearbox": ["DUAL_CLUTCH", "AUTOMATIC"]},
+        {"id": "m135i", "name": "M135i xDrive", "power": "306 hp", "engine": "bmw-b48", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]},
+        {"id": "116d", "name": "116d", "power": "116 hp", "engine": "bmw-b37", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "118d", "name": "118d", "power": "150 hp", "engine": "bmw-b47", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "120d-xdrive", "name": "120d xDrive", "power": "190 hp", "engine": "bmw-b47", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]}
+      ]},
+      {"id": "2at-f45", "name": "2 Series Active Tourer / Gran Tourer", "gen": "F45/F46", "from": 2014, "to": 2021,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC", "DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "216i-218i", "name": "216i / 218i", "power": "102–140 hp", "engine": "bmw-b38"},
+        {"id": "220i", "name": "220i", "power": "192 hp", "engine": "bmw-b48"},
+        {"id": "225xe", "name": "225xe", "power": "224 hp", "engine": "bmw-b38-phev", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]},
+        {"id": "214d-216d", "name": "214d / 216d", "power": "95–116 hp", "engine": "bmw-b37"},
+        {"id": "218d-220d", "name": "218d / 220d", "power": "150–190 hp", "engine": "bmw-b47"},
+        {"id": "xdrive-diesel", "name": "218d / 220d / 225d xDrive", "power": "150–231 hp", "engine": "bmw-b47", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]}
+      ]},
+      {"id": "2at-u06", "name": "2 Series Active Tourer", "gen": "U06", "from": 2021, "to": null,
+       "drive": ["FWD"], "gearbox": ["DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "218i", "name": "218i", "power": "136 hp", "engine": "bmw-b38"},
+        {"id": "220i", "name": "220i", "power": "170 hp", "engine": "bmw-b38-mhev"},
+        {"id": "223i", "name": "223i", "power": "218 hp", "engine": "bmw-b48-mhev"},
+        {"id": "218d", "name": "218d", "power": "150 hp", "engine": "bmw-b47"},
+        {"id": "220d", "name": "220d", "power": "163 hp", "engine": "bmw-b47-mhev"},
+        {"id": "225e-230e", "name": "225e / 230e xDrive", "power": "245–326 hp", "engine": "bmw-b38-phev", "drive": ["AWD"]}
+      ]},
+      {"id": "3-e46", "name": "3 Series", "gen": "E46", "from": 1998, "to": 2006,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "316i-318i-m43", "name": "316i / 318i (1998–2001)", "power": "105–118 hp", "engine": "bmw-m43"},
+        {"id": "316i-318i-n42", "name": "316i / 318i (2001–2006)", "power": "115–143 hp", "engine": "bmw-4cyl-na"},
+        {"id": "320i-330i", "name": "320i / 325i / 330i", "power": "150–231 hp", "engine": "bmw-m54"},
+        {"id": "325xi-330xi", "name": "325xi / 330xi", "power": "192–231 hp", "engine": "bmw-m54", "drive": ["AWD"]},
+        {"id": "318d-320d", "name": "318d / 320d", "power": "115–150 hp", "engine": "bmw-m47"},
+        {"id": "330d", "name": "330d", "power": "184–204 hp", "engine": "bmw-m57"},
+        {"id": "330xd", "name": "330xd", "power": "184–204 hp", "engine": "bmw-m57", "drive": ["AWD"]}
+      ]},
+      {"id": "3-e90", "name": "3 Series", "gen": "E90/E91/E92/E93", "from": 2005, "to": 2012,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "316i-320i", "name": "316i / 318i / 320i", "power": "116–170 hp", "engine": "bmw-4cyl-na"},
+        {"id": "323i-330i", "name": "323i / 325i / 330i", "power": "177–272 hp", "engine": "bmw-n52"},
+        {"id": "325i-330i-xdrive", "name": "325i / 330i xDrive", "power": "218–272 hp", "engine": "bmw-n52", "drive": ["AWD"]},
+        {"id": "335i", "name": "335i", "power": "306 hp", "engine": "bmw-n54-n55", "drive": ["RWD", "AWD"]},
+        {"id": "318d-320d-m47", "name": "318d / 320d (2005–2007)", "power": "122–163 hp", "engine": "bmw-m47"},
+        {"id": "316d-320d-n47", "name": "316d / 318d / 320d (2007–2012)", "power": "116–184 hp", "engine": "bmw-n47"},
+        {"id": "320d-xdrive", "name": "320d xDrive (2008–2012)", "power": "177–184 hp", "engine": "bmw-n47", "drive": ["AWD"]},
+        {"id": "325d-335d-m57", "name": "325d / 330d / 335d (2005–2008)", "power": "197–286 hp", "engine": "bmw-m57"},
+        {"id": "325d-330d-n57", "name": "325d / 330d (2008–2012)", "power": "204–245 hp", "engine": "bmw-n57", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "3-f30", "name": "3 Series", "gen": "F30/F31/F34", "from": 2012, "to": 2019,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "316i", "name": "316i (2012–2015)", "power": "136 hp", "engine": "bmw-n13"},
+        {"id": "318i", "name": "318i (2015–2019)", "power": "136 hp", "engine": "bmw-b38"},
+        {"id": "320i-328i-n20", "name": "320i / 328i (2012–2016)", "power": "184–245 hp", "engine": "bmw-n20", "drive": ["RWD", "AWD"]},
+        {"id": "320i-330i-b48", "name": "320i / 330i (2016–2019)", "power": "184–252 hp", "engine": "bmw-b48", "drive": ["RWD", "AWD"]},
+        {"id": "335i", "name": "335i (2012–2015)", "power": "306 hp", "engine": "bmw-n54-n55", "drive": ["RWD", "AWD"]},
+        {"id": "340i-b58", "name": "340i (2015–2019)", "power": "326 hp", "engine": "bmw-b58", "drive": ["RWD", "AWD"]},
+        {"id": "330e", "name": "330e", "power": "252 hp", "engine": "bmw-b48-phev", "gearbox": ["AUTOMATIC"]},
+        {"id": "316d-320d-n47", "name": "316d / 318d / 320d (2012–2015)", "power": "116–184 hp", "engine": "bmw-n47"},
+        {"id": "320d-xdrive-n47", "name": "320d xDrive (2012–2015)", "power": "184 hp", "engine": "bmw-n47", "drive": ["AWD"]},
+        {"id": "316d-325d-b47", "name": "316d / 318d / 320d / 325d (2015–2019)", "power": "116–224 hp", "engine": "bmw-b47"},
+        {"id": "320d-xdrive-b47", "name": "320d xDrive (2015–2019)", "power": "190 hp", "engine": "bmw-b47", "drive": ["AWD"]},
+        {"id": "330d-335d", "name": "330d / 335d", "power": "258–313 hp", "engine": "bmw-n57", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "3-g20", "name": "3 Series", "gen": "G20/G21", "from": 2019, "to": null,
+       "drive": ["RWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "318i-330i", "name": "318i / 320i / 330i", "power": "156–258 hp", "engine": "bmw-b48", "drive": ["RWD", "AWD"]},
+        {"id": "m340i", "name": "M340i xDrive", "power": "374 hp", "engine": "bmw-b58", "drive": ["AWD"]},
+        {"id": "330e", "name": "330e", "power": "292 hp", "engine": "bmw-b48-phev", "drive": ["RWD", "AWD"]},
+        {"id": "318d-320d", "name": "318d / 320d (2019–2020)", "power": "150–190 hp", "engine": "bmw-b47", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["RWD", "AWD"]},
+        {"id": "318d-320d-mhev", "name": "318d / 320d mild hybrid (2020–)", "power": "150–190 hp", "engine": "bmw-b47-mhev", "drive": ["RWD", "AWD"]},
+        {"id": "330d", "name": "330d (2019–2020)", "power": "265 hp", "engine": "bmw-b57", "drive": ["RWD", "AWD"]},
+        {"id": "330d-mhev", "name": "330d / M340d mild hybrid (2020–)", "power": "286–340 hp", "engine": "bmw-b57-mhev", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "5-e39", "name": "5 Series Sedan", "gen": "E39", "from": 1995, "to": 2003,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "520i-530i", "name": "520i / 525i / 530i", "power": "170–231 hp", "engine": "bmw-m54"},
+        {"id": "520d", "name": "520d", "power": "136 hp", "engine": "bmw-m47"},
+        {"id": "525d-530d", "name": "525d / 530d", "power": "163–193 hp", "engine": "bmw-m57"}
+      ]},
+      {"id": "5t-e39", "name": "5 Series Touring", "gen": "E39", "from": 1997, "to": 2004,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "AIR_REAR", "versions": [
+        {"id": "520i-530i", "name": "520i / 525i / 530i", "power": "170–231 hp", "engine": "bmw-m54"},
+        {"id": "520d", "name": "520d", "power": "136 hp", "engine": "bmw-m47"},
+        {"id": "525d-530d", "name": "525d / 530d", "power": "163–193 hp", "engine": "bmw-m57"}
+      ]},
+      {"id": "5-e60", "name": "5 Series Sedan", "gen": "E60", "from": 2003, "to": 2010,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "520i-530i-m54", "name": "520i / 525i / 530i (2003–2005)", "power": "170–231 hp", "engine": "bmw-m54"},
+        {"id": "520i-n46", "name": "520i (2007–2010)", "power": "170 hp", "engine": "bmw-4cyl-na"},
+        {"id": "523i-530i-n52", "name": "523i / 525i / 530i (2005–2010)", "power": "177–272 hp", "engine": "bmw-n52"},
+        {"id": "525xi-530xi", "name": "525xi / 530xi", "power": "218–272 hp", "engine": "bmw-n52", "drive": ["AWD"]},
+        {"id": "535i", "name": "535i (2007–2010)", "power": "306 hp", "engine": "bmw-n54-n55"},
+        {"id": "520d-m47", "name": "520d (2005–2007)", "power": "163 hp", "engine": "bmw-m47"},
+        {"id": "520d-n47", "name": "520d (2007–2010)", "power": "177 hp", "engine": "bmw-n47"},
+        {"id": "525d-535d", "name": "525d / 530d / 535d", "power": "177–286 hp", "engine": "bmw-m57"},
+        {"id": "525xd-530xd", "name": "525xd / 530xd", "power": "197–235 hp", "engine": "bmw-m57", "drive": ["AWD"]}
+      ]},
+      {"id": "5t-e61", "name": "5 Series Touring", "gen": "E61", "from": 2004, "to": 2010,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "AIR_REAR", "versions": [
+        {"id": "520i-530i-m54", "name": "520i / 525i / 530i (2004–2005)", "power": "170–231 hp", "engine": "bmw-m54"},
+        {"id": "520i-n46", "name": "520i (2007–2010)", "power": "170 hp", "engine": "bmw-4cyl-na"},
+        {"id": "523i-530i-n52", "name": "523i / 525i / 530i (2005–2010)", "power": "177–272 hp", "engine": "bmw-n52"},
+        {"id": "525xi-530xi", "name": "525xi / 530xi", "power": "218–272 hp", "engine": "bmw-n52", "drive": ["AWD"]},
+        {"id": "520d-m47", "name": "520d (2005–2007)", "power": "163 hp", "engine": "bmw-m47"},
+        {"id": "520d-n47", "name": "520d (2007–2010)", "power": "177 hp", "engine": "bmw-n47"},
+        {"id": "525d-535d", "name": "525d / 530d / 535d", "power": "177–286 hp", "engine": "bmw-m57"},
+        {"id": "525xd-530xd", "name": "525xd / 530xd", "power": "197–235 hp", "engine": "bmw-m57", "drive": ["AWD"]}
+      ]},
+      {"id": "5-f10", "name": "5 Series Sedan", "gen": "F10", "from": 2010, "to": 2017,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "520i-528i", "name": "520i / 528i (2011–2017)", "power": "184–245 hp", "engine": "bmw-n20", "drive": ["RWD", "AWD"]},
+        {"id": "535i", "name": "535i", "power": "306 hp", "engine": "bmw-n54-n55", "drive": ["RWD", "AWD"]},
+        {"id": "518d-520d-n47", "name": "518d / 520d (2010–2014)", "power": "143–184 hp", "engine": "bmw-n47", "drive": ["RWD", "AWD"]},
+        {"id": "518d-520d-b47", "name": "518d / 520d (2014–2017)", "power": "150–190 hp", "engine": "bmw-b47", "drive": ["RWD", "AWD"]},
+        {"id": "530d-535d", "name": "525d / 530d / 535d", "power": "204–313 hp", "engine": "bmw-n57", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "5t-f11", "name": "5 Series Touring", "gen": "F11", "from": 2010, "to": 2017,
+       "drive": ["RWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "AIR_REAR", "versions": [
+        {"id": "520i-528i", "name": "520i / 528i (2011–2017)", "power": "184–245 hp", "engine": "bmw-n20", "drive": ["RWD", "AWD"]},
+        {"id": "535i", "name": "535i", "power": "306 hp", "engine": "bmw-n54-n55", "drive": ["RWD", "AWD"]},
+        {"id": "518d-520d-n47", "name": "518d / 520d (2010–2014)", "power": "143–184 hp", "engine": "bmw-n47", "drive": ["RWD", "AWD"]},
+        {"id": "518d-520d-b47", "name": "518d / 520d (2014–2017)", "power": "150–190 hp", "engine": "bmw-b47", "drive": ["RWD", "AWD"]},
+        {"id": "530d-535d", "name": "525d / 530d / 535d", "power": "204–313 hp", "engine": "bmw-n57", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "5-g30", "name": "5 Series Sedan", "gen": "G30", "from": 2017, "to": 2023,
+       "drive": ["RWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "520i-530i", "name": "520i / 530i (2017–2020)", "power": "184–252 hp", "engine": "bmw-b48", "drive": ["RWD", "AWD"]},
+        {"id": "520i-mhev", "name": "520i mild hybrid (2020–2023)", "power": "184 hp", "engine": "bmw-b48-mhev"},
+        {"id": "540i", "name": "540i", "power": "340 hp", "engine": "bmw-b58", "drive": ["RWD", "AWD"]},
+        {"id": "530e", "name": "530e", "power": "252–292 hp", "engine": "bmw-b48-phev", "drive": ["RWD", "AWD"]},
+        {"id": "518d-520d", "name": "518d / 520d (2017–2020)", "power": "150–190 hp", "engine": "bmw-b47", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "520d-xdrive", "name": "520d xDrive (2017–2020)", "power": "190 hp", "engine": "bmw-b47", "drive": ["AWD"]},
+        {"id": "520d-mhev", "name": "520d mild hybrid (2020–2023)", "power": "190 hp", "engine": "bmw-b47-mhev", "drive": ["RWD", "AWD"]},
+        {"id": "525d", "name": "525d (2017–2020)", "power": "231 hp", "engine": "bmw-b47"},
+        {"id": "530d", "name": "530d (2017–2020)", "power": "265 hp", "engine": "bmw-b57", "drive": ["RWD", "AWD"]},
+        {"id": "530d-mhev", "name": "530d / 540d mild hybrid (2020–2023)", "power": "286–340 hp", "engine": "bmw-b57-mhev", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "5t-g31", "name": "5 Series Touring", "gen": "G31", "from": 2017, "to": 2023,
+       "drive": ["RWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "AIR_REAR", "versions": [
+        {"id": "520i-530i", "name": "520i / 530i (2017–2020)", "power": "184–252 hp", "engine": "bmw-b48", "drive": ["RWD", "AWD"]},
+        {"id": "520i-mhev", "name": "520i mild hybrid (2020–2023)", "power": "184 hp", "engine": "bmw-b48-mhev"},
+        {"id": "540i", "name": "540i", "power": "340 hp", "engine": "bmw-b58", "drive": ["RWD", "AWD"]},
+        {"id": "530e", "name": "530e (2020–2023)", "power": "292 hp", "engine": "bmw-b48-phev", "drive": ["RWD", "AWD"]},
+        {"id": "518d-520d", "name": "518d / 520d (2017–2020)", "power": "150–190 hp", "engine": "bmw-b47", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "520d-xdrive", "name": "520d xDrive (2017–2020)", "power": "190 hp", "engine": "bmw-b47", "drive": ["AWD"]},
+        {"id": "520d-mhev", "name": "520d mild hybrid (2020–2023)", "power": "190 hp", "engine": "bmw-b47-mhev", "drive": ["RWD", "AWD"]},
+        {"id": "525d", "name": "525d (2017–2020)", "power": "231 hp", "engine": "bmw-b47"},
+        {"id": "530d", "name": "530d (2017–2020)", "power": "265 hp", "engine": "bmw-b57", "drive": ["RWD", "AWD"]},
+        {"id": "530d-mhev", "name": "530d / 540d mild hybrid (2020–2023)", "power": "286–340 hp", "engine": "bmw-b57-mhev", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "5-g60", "name": "5 Series Sedan", "gen": "G60", "from": 2023, "to": null,
+       "drive": ["RWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "520i", "name": "520i", "power": "208 hp", "engine": "bmw-b48-mhev"},
+        {"id": "520d", "name": "520d", "power": "197 hp", "engine": "bmw-b47-mhev", "drive": ["RWD", "AWD"]},
+        {"id": "530e-550e", "name": "530e / 550e", "power": "299–489 hp", "engine": "bmw-b48-phev", "drive": ["RWD", "AWD"]},
+        {"id": "i5", "name": "i5", "power": "340–601 hp", "engine": "electric", "drive": ["RWD", "AWD"]}
+      ]},
+      {"id": "x1-e84", "name": "X1", "gen": "E84", "from": 2009, "to": 2015,
+       "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "suspension": "STEEL", "versions": [
+        {"id": "sdrive18i", "name": "sDrive18i", "power": "150 hp", "engine": "bmw-4cyl-na", "drive": ["RWD"]},
+        {"id": "20i-28i", "name": "sDrive20i / xDrive20i / xDrive28i", "power": "184–245 hp", "engine": "bmw-n20", "drive": ["RWD", "AWD"]},
+        {"id": "sdrive-d", "name": "sDrive16d / 18d / 20d", "power": "116–184 hp", "engine": "bmw-n47", "drive": ["RWD"]},
+        {"id": "xdrive-d", "name": "xDrive18d / 20d / 23d", "power": "143–204 hp", "engine": "bmw-n47", "drive": ["AWD"]}
+      ]},
+      {"id": "x1-f48", "name": "X1", "gen": "F48", "from": 2015, "to": 2022,
+       "gearbox": ["MANUAL", "AUTOMATIC", "DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "sdrive18i", "name": "sDrive18i", "power": "136–140 hp", "engine": "bmw-b38", "drive": ["FWD"]},
+        {"id": "20i", "name": "sDrive20i / xDrive20i / xDrive25i", "power": "178–231 hp", "engine": "bmw-b48", "drive": ["FWD", "AWD"]},
+        {"id": "xdrive25e", "name": "xDrive25e", "power": "220 hp", "engine": "bmw-b38-phev", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]},
+        {"id": "sdrive16d", "name": "sDrive16d", "power": "116 hp", "engine": "bmw-b37", "drive": ["FWD"]},
+        {"id": "sdrive18d", "name": "sDrive18d", "power": "150 hp", "engine": "bmw-b47", "drive": ["FWD"]},
+        {"id": "xdrive-d", "name": "xDrive18d / 20d / 25d", "power": "150–231 hp", "engine": "bmw-b47", "drive": ["AWD"]}
+      ]},
+      {"id": "x1-u11", "name": "X1", "gen": "U11", "from": 2022, "to": null,
+       "gearbox": ["DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "sdrive18i", "name": "sDrive18i", "power": "136 hp", "engine": "bmw-b38", "drive": ["FWD"]},
+        {"id": "sdrive20i", "name": "sDrive20i", "power": "170 hp", "engine": "bmw-b38-mhev", "drive": ["FWD"]},
+        {"id": "xdrive23i", "name": "xDrive23i", "power": "218 hp", "engine": "bmw-b48-mhev", "drive": ["AWD"]},
+        {"id": "sdrive18d", "name": "sDrive18d", "power": "150 hp", "engine": "bmw-b47-mhev", "drive": ["FWD"]},
+        {"id": "xdrive23d", "name": "xDrive20d / xDrive23d", "power": "163–211 hp", "engine": "bmw-b47-mhev", "drive": ["AWD"]},
+        {"id": "xdrive25e-30e", "name": "xDrive25e / xDrive30e", "power": "245–326 hp", "engine": "bmw-b38-phev", "drive": ["AWD"]},
+        {"id": "ix1", "name": "iX1", "power": "204–313 hp", "engine": "electric", "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "x3-e83", "name": "X3", "gen": "E83", "from": 2003, "to": 2010,
+       "drive": ["AWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "suspension": "STEEL", "versions": [
+        {"id": "2.0i", "name": "2.0i / xDrive20i", "power": "150 hp", "engine": "bmw-4cyl-na"},
+        {"id": "2.5i-3.0i-m54", "name": "2.5i / 3.0i (2003–2006)", "power": "192–231 hp", "engine": "bmw-m54"},
+        {"id": "2.5si-3.0si", "name": "2.5si / 3.0si / xDrive25i / xDrive30i (2006–2010)", "power": "218–272 hp", "engine": "bmw-n52"},
+        {"id": "2.0d-m47", "name": "2.0d (2004–2007)", "power": "150 hp", "engine": "bmw-m47"},
+        {"id": "2.0d-n47", "name": "2.0d / xDrive20d (2007–2010)", "power": "177 hp", "engine": "bmw-n47"},
+        {"id": "sdrive18d", "name": "sDrive18d (2009–2010)", "power": "143 hp", "engine": "bmw-n47", "drive": ["RWD"]},
+        {"id": "3.0d", "name": "3.0d / 3.0sd / xDrive30d / xDrive35d", "power": "204–286 hp", "engine": "bmw-m57"}
+      ]},
+      {"id": "x3-f25", "name": "X3", "gen": "F25", "from": 2010, "to": 2017,
+       "drive": ["AWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "20i-28i", "name": "sDrive20i / xDrive20i / xDrive28i", "power": "184–245 hp", "engine": "bmw-n20", "drive": ["RWD", "AWD"]},
+        {"id": "35i", "name": "xDrive35i", "power": "306 hp", "engine": "bmw-n54-n55"},
+        {"id": "18d-20d-n47", "name": "sDrive18d / xDrive18d / xDrive20d (2010–2014)", "power": "143–184 hp", "engine": "bmw-n47", "drive": ["RWD", "AWD"]},
+        {"id": "18d-20d-b47", "name": "sDrive18d / xDrive20d (2014–2017)", "power": "150–190 hp", "engine": "bmw-b47", "drive": ["RWD", "AWD"]},
+        {"id": "30d-35d", "name": "xDrive30d / xDrive35d", "power": "258–313 hp", "engine": "bmw-n57"}
+      ]},
+      {"id": "x3-g01", "name": "X3", "gen": "G01", "from": 2017, "to": 2024,
+       "drive": ["AWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "20i-30i", "name": "sDrive20i / xDrive20i / xDrive30i", "power": "184–252 hp", "engine": "bmw-b48", "drive": ["RWD", "AWD"]},
+        {"id": "m40i", "name": "M40i", "power": "360 hp", "engine": "bmw-b58"},
+        {"id": "30e", "name": "xDrive30e", "power": "292 hp", "engine": "bmw-b48-phev"},
+        {"id": "sdrive18d", "name": "sDrive18d", "power": "150 hp", "engine": "bmw-b47", "drive": ["RWD"]},
+        {"id": "20d", "name": "xDrive20d (2017–2020)", "power": "190 hp", "engine": "bmw-b47"},
+        {"id": "20d-mhev", "name": "xDrive20d mild hybrid (2020–2024)", "power": "190 hp", "engine": "bmw-b47-mhev"},
+        {"id": "30d", "name": "xDrive30d (2017–2020)", "power": "265 hp", "engine": "bmw-b57"},
+        {"id": "30d-mhev", "name": "xDrive30d / M40d mild hybrid (2020–2024)", "power": "286–340 hp", "engine": "bmw-b57-mhev"},
+        {"id": "ix3", "name": "iX3", "power": "286 hp", "engine": "electric", "drive": ["RWD"]}
+      ]},
+      {"id": "x5-e53", "name": "X5", "gen": "E53", "from": 2000, "to": 2006,
+       "drive": ["AWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "versions": [
+        {"id": "3.0i", "name": "3.0i", "power": "231 hp", "engine": "bmw-m54"},
+        {"id": "3.0d", "name": "3.0d", "power": "184–218 hp", "engine": "bmw-m57"}
+      ]},
+      {"id": "x5-e70", "name": "X5", "gen": "E70", "from": 2006, "to": 2013,
+       "drive": ["AWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "versions": [
+        {"id": "30i", "name": "3.0si / xDrive30i", "power": "258–272 hp", "engine": "bmw-n52"},
+        {"id": "35i", "name": "xDrive35i", "power": "306 hp", "engine": "bmw-n54-n55"},
+        {"id": "3.0d-m57", "name": "3.0d / 3.0sd / xDrive30d / xDrive35d (2006–2010)", "power": "235–286 hp", "engine": "bmw-m57"},
+        {"id": "30d-40d-n57", "name": "xDrive30d / xDrive40d (2010–2013)", "power": "245–306 hp", "engine": "bmw-n57"}
+      ]},
+      {"id": "x5-f15", "name": "X5", "gen": "F15", "from": 2013, "to": 2018,
+       "drive": ["AWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "versions": [
+        {"id": "35i", "name": "xDrive35i", "power": "306 hp", "engine": "bmw-n54-n55"},
+        {"id": "40e", "name": "xDrive40e", "power": "313 hp", "engine": "bmw-b48-phev"},
+        {"id": "25d", "name": "sDrive25d / xDrive25d", "power": "218–231 hp", "engine": "bmw-b47", "drive": ["RWD", "AWD"]},
+        {"id": "30d-40d", "name": "xDrive30d / xDrive40d", "power": "258–313 hp", "engine": "bmw-n57"}
+      ]},
+      {"id": "x5-g05", "name": "X5", "gen": "G05", "from": 2018, "to": null,
+       "drive": ["AWD"], "gearbox": ["AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "versions": [
+        {"id": "40i", "name": "xDrive40i", "power": "340–381 hp", "engine": "bmw-b58"},
+        {"id": "45e-50e", "name": "xDrive45e / xDrive50e", "power": "394–489 hp", "engine": "bmw-b58-phev"},
+        {"id": "25d", "name": "xDrive25d", "power": "231 hp", "engine": "bmw-b47"},
+        {"id": "30d", "name": "xDrive30d (2018–2020)", "power": "265 hp", "engine": "bmw-b57"},
+        {"id": "30d-mhev", "name": "xDrive30d / xDrive40d mild hybrid (2020–)", "power": "286–352 hp", "engine": "bmw-b57-mhev"}
+      ]},
+      {"id": "i3", "name": "i3", "gen": "I01", "from": 2013, "to": 2022,
+       "drive": ["RWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "i3", "name": "i3 / i3s", "power": "170–184 hp", "engine": "electric"}
+      ]},
+      {"id": "i4", "name": "i4", "gen": "G26", "from": 2021, "to": null,
+       "rearBrakes": "DISCS", "steering": "ELECTRIC", "versions": [
+        {"id": "edrive", "name": "eDrive35 / eDrive40", "power": "286–340 hp", "engine": "electric", "drive": ["RWD"]},
+        {"id": "xdrive", "name": "xDrive40 / M50", "power": "401–601 hp", "engine": "electric", "drive": ["AWD"]}
+      ]}
+    ]},
+    {"id": "fiat", "name": "Fiat", "models": [
+      {"id": "seicento", "name": "Seicento", "gen": "187", "from": 1998, "to": 2010,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "suspension": "STEEL", "versions": [
+        {"id": "1.1", "name": "1.1", "power": "54 hp", "engine": "fiat-fire-1.1"}
+      ]},
+      {"id": "panda-169", "name": "Panda", "gen": "169", "from": 2003, "to": 2012,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.1", "name": "1.1", "power": "54 hp", "engine": "fiat-fire-1.1"},
+        {"id": "1.2", "name": "1.2", "power": "60–69 hp", "engine": "fiat-fire-1.2-8v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.2-4x4", "name": "1.2 4x4", "power": "60–69 hp", "engine": "fiat-fire-1.2-8v", "drive": ["AWD"]},
+        {"id": "1.2-cng", "name": "1.2 Natural Power", "power": "60 hp", "engine": "fiat-fire-1.2-cng"},
+        {"id": "1.4-100hp", "name": "1.4 16v 100HP", "power": "100 hp", "engine": "fiat-fire-1.4-16v", "rearBrakes": null},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "70–75 hp", "engine": "fiat-mjet-1.3", "adBlue": false},
+        {"id": "1.3-mjet-4x4", "name": "1.3 Multijet 4x4", "power": "70–75 hp", "engine": "fiat-mjet-1.3", "adBlue": false, "drive": ["AWD"]}
+      ]},
+      {"id": "panda-319", "name": "Panda", "gen": "319", "from": 2012, "to": null,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "69 hp", "engine": "fiat-fire-1.2-8v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.2-lpg", "name": "1.2 EasyPower (LPG)", "power": "69 hp", "engine": "fiat-fire-1.2-lpg"},
+        {"id": "0.9-twinair", "name": "0.9 TwinAir", "power": "85 hp", "engine": "fiat-twinair", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "0.9-twinair-4x4", "name": "0.9 TwinAir 4x4", "power": "85–90 hp", "engine": "fiat-twinair", "drive": ["AWD"]},
+        {"id": "0.9-twinair-cng", "name": "0.9 TwinAir Natural Power (CNG)", "power": "80–85 hp", "engine": "fiat-twinair-cng"},
+        {"id": "1.0-hybrid", "name": "1.0 Hybrid", "power": "70 hp", "engine": "fiat-firefly-1.0-hybrid"},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "75–95 hp", "engine": "fiat-mjet-1.3"},
+        {"id": "1.3-mjet-4x4", "name": "1.3 Multijet 4x4", "power": "75–95 hp", "engine": "fiat-mjet-1.3", "drive": ["AWD"]}
+      ]},
+      {"id": "grande-panda", "name": "Grande Panda", "gen": "", "from": 2025, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid", "power": "110 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "electric", "name": "Electric", "power": "113 hp", "engine": "electric"}
+      ]},
+      {"id": "500-312", "name": "500", "gen": "312", "from": 2007, "to": 2024,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "69 hp", "engine": "fiat-fire-1.2-8v", "rearBrakes": "DRUMS"},
+        {"id": "1.2-lpg", "name": "1.2 GPL (LPG)", "power": "69 hp", "engine": "fiat-fire-1.2-lpg", "gearbox": ["MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.4", "name": "1.4 16v", "power": "100 hp", "engine": "fiat-fire-1.4-16v"},
+        {"id": "0.9-twinair", "name": "0.9 TwinAir", "power": "85–105 hp", "engine": "fiat-twinair"},
+        {"id": "1.0-hybrid", "name": "1.0 Hybrid (2020–2024)", "power": "70 hp", "engine": "fiat-firefly-1.0-hybrid", "gearbox": ["MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "75–95 hp", "engine": "fiat-mjet-1.3"}
+      ]},
+      {"id": "500e-332", "name": "500e", "gen": "332", "from": 2020, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "electric", "name": "Electric", "power": "95–118 hp", "engine": "electric"}
+      ]},
+      {"id": "punto-188", "name": "Punto", "gen": "188", "from": 1999, "to": 2010,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-8v", "name": "1.2 8v", "power": "60–65 hp", "engine": "fiat-fire-1.2-8v", "rearBrakes": "DRUMS"},
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "80 hp", "engine": "fiat-fire-1.2-16v", "gearbox": ["MANUAL", "CVT"], "rearBrakes": "DRUMS"},
+        {"id": "1.2-cng", "name": "1.2 Natural Power (CNG)", "power": "60 hp", "engine": "fiat-fire-1.2-cng", "rearBrakes": "DRUMS"},
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "95 hp", "engine": "fiat-fire-1.4-16v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "70–90 hp", "engine": "fiat-mjet-1.3", "adBlue": false, "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.9-jtd", "name": "1.9 JTD / Multijet", "power": "60–101 hp", "engine": "fiat-mjet-1.9"}
+      ]},
+      {"id": "punto-199", "name": "Grande Punto / Punto Evo / Punto", "gen": "199", "from": 2005, "to": 2018,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2 8v", "power": "65–69 hp", "engine": "fiat-fire-1.2-8v", "rearBrakes": "DRUMS"},
+        {"id": "1.4-8v", "name": "1.4 8v", "power": "77 hp", "engine": "fiat-fire-1.4-8v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.4-lpg", "name": "1.4 8v GPL (LPG)", "power": "77 hp", "engine": "fiat-fire-1.4-lpg", "rearBrakes": "DRUMS"},
+        {"id": "1.4-cng", "name": "1.4 8v Natural Power (CNG)", "power": "70–77 hp", "engine": "fiat-fire-1.4-cng", "rearBrakes": "DRUMS"},
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "95 hp", "engine": "fiat-fire-1.4-16v"},
+        {"id": "1.4-tjet", "name": "1.4 T-Jet", "power": "120 hp", "engine": "fiat-fire-1.4-tjet"},
+        {"id": "0.9-twinair", "name": "0.9 TwinAir (2012–2018)", "power": "85–100 hp", "engine": "fiat-twinair"},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "75–95 hp", "engine": "fiat-mjet-1.3", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-mjet", "name": "1.6 Multijet", "power": "105–120 hp", "engine": "fiat-mjet-1.6", "adBlue": false},
+        {"id": "1.9-mjet", "name": "1.9 Multijet", "power": "120–130 hp", "engine": "fiat-mjet-1.9"}
+      ]},
+      {"id": "stilo", "name": "Stilo", "gen": "192", "from": 2001, "to": 2007,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "80 hp", "engine": "fiat-fire-1.2-16v"},
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "90–95 hp", "engine": "fiat-fire-1.4-16v"},
+        {"id": "1.6-1.8", "name": "1.6 16v / 1.8 16v", "power": "103–133 hp", "engine": "fiat-torque-16v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.9-jtd", "name": "1.9 JTD / Multijet", "power": "80–150 hp", "engine": "fiat-mjet-1.9"}
+      ]},
+      {"id": "bravo-198", "name": "Bravo", "gen": "198", "from": 2007, "to": 2014,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "90 hp", "engine": "fiat-fire-1.4-16v"},
+        {"id": "1.4-tjet", "name": "1.4 T-Jet", "power": "120–150 hp", "engine": "fiat-fire-1.4-tjet", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-mjet", "name": "1.6 Multijet", "power": "90–120 hp", "engine": "fiat-mjet-1.6", "adBlue": false, "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.9-mjet", "name": "1.9 Multijet", "power": "120–150 hp", "engine": "fiat-mjet-1.9"},
+        {"id": "2.0-mjet", "name": "2.0 Multijet", "power": "165 hp", "engine": "fiat-mjet-2.0", "adBlue": false}
+      ]},
+      {"id": "idea", "name": "Idea", "gen": "350", "from": 2003, "to": 2012,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "80 hp", "engine": "fiat-fire-1.2-16v"},
+        {"id": "1.4", "name": "1.4 8v / 16v", "power": "77–95 hp", "engine": "fiat-fire-1.4-16v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "70–90 hp", "engine": "fiat-mjet-1.3", "adBlue": false},
+        {"id": "1.9-mjet", "name": "1.9 Multijet", "power": "100–120 hp", "engine": "fiat-mjet-1.9"}
+      ]},
+      {"id": "multipla", "name": "Multipla", "gen": "186", "from": 1998, "to": 2010,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "suspension": "STEEL", "versions": [
+        {"id": "1.6-16v", "name": "1.6 16v", "power": "103 hp", "engine": "fiat-torque-16v"},
+        {"id": "1.9-jtd", "name": "1.9 JTD / Multijet", "power": "105–120 hp", "engine": "fiat-mjet-1.9"}
+      ]},
+      {"id": "500l", "name": "500L", "gen": "330", "from": 2012, "to": 2022,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "95 hp", "engine": "fiat-fire-1.4-16v"},
+        {"id": "1.4-tjet", "name": "1.4 T-Jet", "power": "120 hp", "engine": "fiat-fire-1.4-tjet"},
+        {"id": "0.9-twinair", "name": "0.9 TwinAir", "power": "105 hp", "engine": "fiat-twinair"},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "85–95 hp", "engine": "fiat-mjet-1.3", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-mjet", "name": "1.6 Multijet", "power": "105–120 hp", "engine": "fiat-mjet-1.6"}
+      ]},
+      {"id": "500x", "name": "500X", "gen": "334", "from": 2014, "to": 2024,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6-etorq", "name": "1.6 E.torQ", "power": "110 hp", "engine": "fiat-etorq-1.6", "gearbox": ["MANUAL"]},
+        {"id": "1.4-multiair", "name": "1.4 MultiAir", "power": "140–170 hp", "engine": "fiat-fire-1.4-multiair-turbo", "gearbox": ["MANUAL", "DUAL_CLUTCH", "AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.0-firefly", "name": "1.0 FireFly", "power": "120 hp", "engine": "fiat-firefly-1.0-turbo", "gearbox": ["MANUAL"]},
+        {"id": "1.3-firefly", "name": "1.3 FireFly", "power": "150 hp", "engine": "fiat-firefly-1.3-turbo", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.5-hybrid", "name": "1.5 Hybrid", "power": "130 hp", "engine": "fiat-1.5-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "95 hp", "engine": "fiat-mjet-1.3", "gearbox": ["MANUAL"]},
+        {"id": "1.6-mjet", "name": "1.6 Multijet", "power": "120–130 hp", "engine": "fiat-mjet-1.6", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "2.0-mjet", "name": "2.0 Multijet 4x4", "power": "140–150 hp", "engine": "fiat-mjet-2.0", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]}
+      ]},
+      {"id": "tipo-356", "name": "Tipo", "gen": "356", "from": 2015, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "95 hp", "engine": "fiat-fire-1.4-16v", "gearbox": ["MANUAL"]},
+        {"id": "1.4-tjet", "name": "1.4 T-Jet", "power": "120 hp", "engine": "fiat-fire-1.4-tjet", "gearbox": ["MANUAL"]},
+        {"id": "1.4-tjet-lpg", "name": "1.4 T-Jet GPL (LPG)", "power": "120 hp", "engine": "fiat-fire-1.4-tjet-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.6-etorq", "name": "1.6 E.torQ automatic", "power": "110 hp", "engine": "fiat-etorq-1.6", "gearbox": ["AUTOMATIC"]},
+        {"id": "1.0-firefly", "name": "1.0 FireFly", "power": "100 hp", "engine": "fiat-firefly-1.0-turbo", "gearbox": ["MANUAL"]},
+        {"id": "1.5-hybrid", "name": "1.5 Hybrid", "power": "130 hp", "engine": "fiat-1.5-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.3-mjet", "name": "1.3 Multijet", "power": "95 hp", "engine": "fiat-mjet-1.3", "gearbox": ["MANUAL"]},
+        {"id": "1.6-mjet", "name": "1.6 Multijet", "power": "120–130 hp", "engine": "fiat-mjet-1.6", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "600", "name": "600", "gen": "", "from": 2023, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid", "power": "100–145 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "electric", "name": "600e", "power": "156 hp", "engine": "electric"}
+      ]}
+    ]},
+    {"id": "vw", "name": "Volkswagen", "models": [
+      {"id": "lupo", "name": "Lupo", "gen": "6X", "from": 1998, "to": 2005,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0", "power": "50 hp", "engine": "vw-1.0-8v"},
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "75 hp", "engine": "vw-1.4-16v", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-tdi", "name": "1.4 TDI", "power": "75 hp", "engine": "vw-1.4-tdi-pd"},
+        {"id": "1.7-sdi", "name": "1.7 SDI", "power": "60 hp", "engine": "vw-sdi"}
+      ]},
+      {"id": "fox", "name": "Fox", "gen": "5Z", "from": 2005, "to": 2011,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "55 hp", "engine": "vw-1.2-3cyl"},
+        {"id": "1.4", "name": "1.4 16v", "power": "75 hp", "engine": "vw-1.4-16v"},
+        {"id": "1.4-tdi", "name": "1.4 TDI", "power": "70 hp", "engine": "vw-1.4-tdi-pd"}
+      ]},
+      {"id": "up", "name": "up!", "gen": "", "from": 2011, "to": 2023,
+       "drive": ["FWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-mpi", "name": "1.0 MPI", "power": "60–75 hp", "engine": "vw-ea211-mpi", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.0-tsi", "name": "1.0 TSI", "power": "90–115 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL"]},
+        {"id": "eco-up", "name": "eco up! 1.0 (CNG)", "power": "68 hp", "engine": "vw-ea211-mpi-cng", "gearbox": ["MANUAL"]},
+        {"id": "e-up", "name": "e-up!", "power": "82–83 hp", "engine": "electric"}
+      ]},
+      {"id": "polo-9n", "name": "Polo", "gen": "9N", "from": 2001, "to": 2009,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "55–70 hp", "engine": "vw-1.2-3cyl"},
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "75–80 hp", "engine": "vw-1.4-16v", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-tdi", "name": "1.4 TDI", "power": "70–80 hp", "engine": "vw-1.4-tdi-pd"},
+        {"id": "1.9-sdi", "name": "1.9 SDI", "power": "64 hp", "engine": "vw-sdi"},
+        {"id": "1.9-tdi", "name": "1.9 TDI", "power": "100–130 hp", "engine": "vw-1.9-tdi"}
+      ]},
+      {"id": "polo-6r", "name": "Polo", "gen": "6R", "from": 2009, "to": 2017,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2 (2009–2014)", "power": "60–70 hp", "engine": "vw-1.2-3cyl"},
+        {"id": "1.0-mpi", "name": "1.0 MPI (2014–2017)", "power": "60–75 hp", "engine": "vw-ea211-mpi"},
+        {"id": "1.4-16v", "name": "1.4 16v (2009–2014)", "power": "85 hp", "engine": "vw-1.4-16v", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.2-tsi-ea111", "name": "1.2 TSI (2009–2014)", "power": "90–105 hp", "engine": "vw-ea111-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "tsi-ea211", "name": "1.0 / 1.2 TSI (2014–2017)", "power": "90–110 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "gti-1.4", "name": "GTI 1.4 TSI (2010–2014)", "power": "180 hp", "engine": "vw-ea111-tsi", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.2-1.6-tdi", "name": "1.2 / 1.6 TDI (2009–2014)", "power": "75–105 hp", "engine": "vw-ea189"},
+        {"id": "1.4-tdi", "name": "1.4 TDI (2014–2017)", "power": "75–105 hp", "engine": "vw-ea288"}
+      ]},
+      {"id": "polo-aw", "name": "Polo", "gen": "AW", "from": 2017, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-mpi", "name": "1.0 MPI", "power": "65–80 hp", "engine": "vw-ea211-mpi", "gearbox": ["MANUAL"]},
+        {"id": "1.0-tsi", "name": "1.0 TSI", "power": "95–115 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.0-tgi", "name": "1.0 TGI (CNG)", "power": "90 hp", "engine": "vw-ea211-tgi", "gearbox": ["MANUAL"]},
+        {"id": "1.5-tsi", "name": "1.5 TSI", "power": "150 hp", "engine": "vw-ea211-tsi", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "gti", "name": "GTI 2.0 TSI", "power": "200–207 hp", "engine": "vw-ea888", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.6-tdi", "name": "1.6 TDI", "power": "80–95 hp", "engine": "vw-ea288", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "golf-4", "name": "Golf", "gen": "Mk4", "from": 1997, "to": 2003,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "75 hp", "engine": "vw-1.4-16v"},
+        {"id": "1.6", "name": "1.6 8v", "power": "100–102 hp", "engine": "vw-1.6-8v"},
+        {"id": "1.8t", "name": "1.8 T (GTI)", "power": "150–180 hp", "engine": "vw-1.8t"},
+        {"id": "2.0", "name": "2.0 8v", "power": "115 hp", "engine": "vw-2.0-8v"},
+        {"id": "1.9-sdi", "name": "1.9 SDI", "power": "68 hp", "engine": "vw-sdi", "gearbox": ["MANUAL"]},
+        {"id": "1.9-tdi", "name": "1.9 TDI", "power": "90–150 hp", "engine": "vw-1.9-tdi"},
+        {"id": "1.9-tdi-4motion", "name": "1.9 TDI 4Motion", "power": "100–150 hp", "engine": "vw-1.9-tdi", "gearbox": ["MANUAL"], "drive": ["AWD"]},
+        {"id": "r32", "name": "R32 / V6 4Motion", "power": "204–241 hp", "engine": "vw-vr6", "gearbox": ["MANUAL"], "drive": ["AWD"]}
+      ]},
+      {"id": "golf-5", "name": "Golf", "gen": "Mk5", "from": 2003, "to": 2008,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "75–80 hp", "engine": "vw-1.4-16v", "gearbox": ["MANUAL"]},
+        {"id": "1.6", "name": "1.6 8v", "power": "102 hp", "engine": "vw-1.6-8v", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-tsi", "name": "1.4 TSI", "power": "122–170 hp", "engine": "vw-ea111-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "2.0-fsi", "name": "2.0 FSI", "power": "150 hp", "engine": "vw-2.0-fsi", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "gti", "name": "GTI 2.0 TFSI", "power": "200–230 hp", "engine": "vw-2.0-tfsi-ea113", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.9-tdi", "name": "1.9 TDI", "power": "90–105 hp", "engine": "vw-1.9-tdi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "2.0-tdi", "name": "2.0 TDI", "power": "136–170 hp", "engine": "vw-2.0-tdi-pd", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "4motion-tdi", "name": "1.9 / 2.0 TDI 4Motion", "power": "105–140 hp", "engine": "vw-2.0-tdi-pd", "gearbox": ["MANUAL"], "drive": ["AWD"]},
+        {"id": "r32", "name": "R32", "power": "250 hp", "engine": "vw-vr6", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["AWD"]}
+      ]},
+      {"id": "golf-6", "name": "Golf", "gen": "Mk6", "from": 2008, "to": 2012,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "80 hp", "engine": "vw-1.4-16v", "gearbox": ["MANUAL"]},
+        {"id": "1.6", "name": "1.6 8v", "power": "102 hp", "engine": "vw-1.6-8v", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "tsi", "name": "1.2 / 1.4 TSI", "power": "105–160 hp", "engine": "vw-ea111-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "gti", "name": "GTI 2.0 TSI", "power": "210–235 hp", "engine": "vw-ea888", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "r", "name": "R 2.0 TFSI", "power": "270 hp", "engine": "vw-2.0-tfsi-ea113", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["AWD"]},
+        {"id": "tdi", "name": "1.6 / 2.0 TDI", "power": "90–170 hp", "engine": "vw-ea189", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "tdi-4motion", "name": "1.6 / 2.0 TDI 4Motion", "power": "105–140 hp", "engine": "vw-ea189", "gearbox": ["MANUAL"], "drive": ["AWD"]}
+      ]},
+      {"id": "golf-7", "name": "Golf", "gen": "Mk7", "from": 2012, "to": 2020,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "tsi", "name": "1.0 / 1.2 / 1.4 / 1.5 TSI", "power": "85–150 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "tgi", "name": "1.4 / 1.5 TGI (CNG)", "power": "110–130 hp", "engine": "vw-ea211-tgi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "gte", "name": "GTE 1.4 TSI plug-in hybrid", "power": "204 hp", "engine": "vw-ea211-phev", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "gti", "name": "GTI 2.0 TSI", "power": "220–290 hp", "engine": "vw-ea888", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "r", "name": "R 2.0 TSI", "power": "300–310 hp", "engine": "vw-ea888", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["AWD"]},
+        {"id": "tdi", "name": "1.6 / 2.0 TDI", "power": "90–184 hp", "engine": "vw-ea288", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD", "AWD"]},
+        {"id": "e-golf", "name": "e-Golf", "power": "115–136 hp", "engine": "electric"}
+      ]},
+      {"id": "golf-8", "name": "Golf", "gen": "Mk8", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "tsi", "name": "1.0 / 1.5 TSI", "power": "110–150 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL"]},
+        {"id": "etsi", "name": "1.0 / 1.5 eTSI mild hybrid", "power": "110–150 hp", "engine": "vw-ea211-etsi", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "ehybrid", "name": "eHybrid / GTE plug-in hybrid", "power": "204–272 hp", "engine": "vw-ea211-phev", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "gti", "name": "GTI 2.0 TSI", "power": "245–300 hp", "engine": "vw-ea888", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "r", "name": "R 2.0 TSI", "power": "320–333 hp", "engine": "vw-ea888", "gearbox": ["DUAL_CLUTCH"], "drive": ["AWD"]},
+        {"id": "2.0-tdi", "name": "2.0 TDI", "power": "115–200 hp", "engine": "vw-ea288-evo", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "passat-b5", "name": "Passat", "gen": "B5.5", "from": 2000, "to": 2005,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 8v", "power": "102 hp", "engine": "vw-1.6-8v"},
+        {"id": "1.8t", "name": "1.8 T", "power": "150–170 hp", "engine": "vw-1.8t"},
+        {"id": "2.0", "name": "2.0 8v", "power": "115–130 hp", "engine": "vw-2.0-8v"},
+        {"id": "1.9-tdi", "name": "1.9 TDI", "power": "100–130 hp", "engine": "vw-1.9-tdi"},
+        {"id": "1.9-tdi-4motion", "name": "1.9 TDI 4Motion", "power": "130 hp", "engine": "vw-1.9-tdi", "gearbox": ["MANUAL"], "drive": ["AWD"]},
+        {"id": "2.5-tdi", "name": "2.5 V6 TDI", "power": "150–180 hp", "engine": "vw-2.5-v6-tdi", "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "passat-b6", "name": "Passat", "gen": "B6", "from": 2005, "to": 2010,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 8v", "power": "102 hp", "engine": "vw-1.6-8v", "gearbox": ["MANUAL"]},
+        {"id": "1.4-tsi", "name": "1.4 TSI", "power": "122 hp", "engine": "vw-ea111-tsi"},
+        {"id": "1.4-tsi-cng", "name": "1.4 TSI EcoFuel (CNG)", "power": "150 hp", "engine": "vw-ea111-tsi-cng"},
+        {"id": "1.8-2.0-tsi", "name": "1.8 / 2.0 TSI", "power": "160–200 hp", "engine": "vw-ea888"},
+        {"id": "2.0-fsi", "name": "2.0 FSI", "power": "150 hp", "engine": "vw-2.0-fsi", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.9-2.0-tdi-pd", "name": "1.9 / 2.0 TDI (2005–2008)", "power": "105–170 hp", "engine": "vw-2.0-tdi-pd"},
+        {"id": "2.0-tdi-cr", "name": "1.6 / 2.0 TDI (2008–2010)", "power": "105–170 hp", "engine": "vw-ea189"},
+        {"id": "tdi-4motion", "name": "2.0 TDI 4Motion", "power": "140–170 hp", "engine": "vw-2.0-tdi-pd", "drive": ["AWD"]},
+        {"id": "v6", "name": "3.2 / 3.6 V6 4Motion", "power": "250–300 hp", "engine": "vw-vr6", "drive": ["AWD"]}
+      ]},
+      {"id": "passat-b7", "name": "Passat", "gen": "B7", "from": 2010, "to": 2014,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-tsi", "name": "1.4 TSI", "power": "122 hp", "engine": "vw-ea111-tsi"},
+        {"id": "1.4-tsi-cng", "name": "1.4 TSI EcoFuel (CNG)", "power": "150 hp", "engine": "vw-ea111-tsi-cng"},
+        {"id": "1.8-2.0-tsi", "name": "1.8 / 2.0 TSI", "power": "160–210 hp", "engine": "vw-ea888"},
+        {"id": "tdi", "name": "1.6 / 2.0 TDI", "power": "105–177 hp", "engine": "vw-ea189"},
+        {"id": "tdi-4motion", "name": "2.0 TDI 4Motion", "power": "140–177 hp", "engine": "vw-ea189", "drive": ["AWD"]}
+      ]},
+      {"id": "passat-b8", "name": "Passat", "gen": "B8", "from": 2014, "to": 2023,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "tsi", "name": "1.4 / 1.5 TSI", "power": "125–150 hp", "engine": "vw-ea211-tsi"},
+        {"id": "2.0-tsi", "name": "2.0 TSI", "power": "190–280 hp", "engine": "vw-ea888", "drive": ["FWD", "AWD"]},
+        {"id": "gte", "name": "GTE plug-in hybrid", "power": "218 hp", "engine": "vw-ea211-phev", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "tdi", "name": "1.6 / 2.0 TDI (2014–2019)", "power": "120–240 hp", "engine": "vw-ea288", "drive": ["FWD", "AWD"]},
+        {"id": "tdi-evo", "name": "2.0 TDI (2019–2023)", "power": "122–200 hp", "engine": "vw-ea288-evo", "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "touran-1t", "name": "Touran", "gen": "1T", "from": 2003, "to": 2015,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "DUAL_CLUTCH"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 8v", "power": "102 hp", "engine": "vw-1.6-8v", "gearbox": ["MANUAL"]},
+        {"id": "tsi", "name": "1.2 / 1.4 TSI", "power": "105–170 hp", "engine": "vw-ea111-tsi"},
+        {"id": "tsi-cng", "name": "1.4 TSI EcoFuel (CNG)", "power": "150 hp", "engine": "vw-ea111-tsi-cng"},
+        {"id": "1.9-2.0-tdi-pd", "name": "1.9 / 2.0 TDI (2003–2010)", "power": "90–170 hp", "engine": "vw-2.0-tdi-pd"},
+        {"id": "tdi-cr", "name": "1.6 / 2.0 TDI (2010–2015)", "power": "90–170 hp", "engine": "vw-ea189"}
+      ]},
+      {"id": "touran-5t", "name": "Touran", "gen": "5T", "from": 2015, "to": null,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "DUAL_CLUTCH"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "tsi", "name": "1.0 / 1.2 / 1.4 / 1.5 TSI", "power": "110–150 hp", "engine": "vw-ea211-tsi"},
+        {"id": "tdi", "name": "1.6 / 2.0 TDI (2015–2020)", "power": "110–190 hp", "engine": "vw-ea288"},
+        {"id": "tdi-evo", "name": "2.0 TDI (2020–)", "power": "122–150 hp", "engine": "vw-ea288-evo"}
+      ]},
+      {"id": "tiguan-5n", "name": "Tiguan", "gen": "5N", "from": 2007, "to": 2016,
+       "gearbox": ["MANUAL", "DUAL_CLUTCH", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-tsi", "name": "1.4 TSI", "power": "122–160 hp", "engine": "vw-ea111-tsi", "drive": ["FWD", "AWD"]},
+        {"id": "2.0-tsi", "name": "2.0 TSI", "power": "170–210 hp", "engine": "vw-ea888", "drive": ["AWD"]},
+        {"id": "2.0-tdi", "name": "2.0 TDI", "power": "110–184 hp", "engine": "vw-ea189", "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "tiguan-ad1", "name": "Tiguan", "gen": "AD1", "from": 2016, "to": 2024,
+       "gearbox": ["MANUAL", "DUAL_CLUTCH"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "tsi", "name": "1.4 / 1.5 TSI", "power": "125–150 hp", "engine": "vw-ea211-tsi", "drive": ["FWD", "AWD"]},
+        {"id": "2.0-tsi", "name": "2.0 TSI", "power": "180–320 hp", "engine": "vw-ea888", "gearbox": ["DUAL_CLUTCH"], "drive": ["AWD"]},
+        {"id": "ehybrid", "name": "eHybrid plug-in hybrid (2020–2024)", "power": "245 hp", "engine": "vw-ea211-phev", "gearbox": ["DUAL_CLUTCH"], "drive": ["FWD"]},
+        {"id": "tdi", "name": "2.0 TDI (2016–2020)", "power": "115–240 hp", "engine": "vw-ea288", "drive": ["FWD", "AWD"]},
+        {"id": "tdi-evo", "name": "2.0 TDI (2020–2024)", "power": "122–200 hp", "engine": "vw-ea288-evo", "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "t-roc", "name": "T-Roc", "gen": "A1", "from": 2017, "to": null,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-tsi", "name": "1.0 TSI", "power": "110–115 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "1.5-tsi", "name": "1.5 TSI", "power": "150 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD"]},
+        {"id": "2.0-tsi", "name": "2.0 TSI 4Motion / R", "power": "190–300 hp", "engine": "vw-ea888", "gearbox": ["DUAL_CLUTCH"], "drive": ["AWD"]},
+        {"id": "1.6-tdi", "name": "1.6 TDI", "power": "115 hp", "engine": "vw-ea288", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "2.0-tdi", "name": "2.0 TDI", "power": "115–150 hp", "engine": "vw-ea288", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "t-cross", "name": "T-Cross", "gen": "C1", "from": 2018, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-tsi", "name": "1.0 TSI", "power": "95–115 hp", "engine": "vw-ea211-tsi", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.5-tsi", "name": "1.5 TSI", "power": "150 hp", "engine": "vw-ea211-tsi", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.6-tdi", "name": "1.6 TDI", "power": "95 hp", "engine": "vw-ea288", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "id3", "name": "ID.3", "gen": "", "from": 2019, "to": null,
+       "drive": ["RWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "electric", "name": "Pure / Pro / Pro S", "power": "150–231 hp", "engine": "electric"}
+      ]},
+      {"id": "id4", "name": "ID.4", "gen": "", "from": 2020, "to": null,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "rwd", "name": "Pure / Pro", "power": "148–286 hp", "engine": "electric", "drive": ["RWD"]},
+        {"id": "gtx", "name": "GTX / Pro 4Motion", "power": "265–340 hp", "engine": "electric", "drive": ["AWD"]}
+      ]}
+    ]},
+    {"id": "toyota", "name": "Toyota", "models": [
+      {"id": "yaris-xp10", "name": "Yaris", "gen": "XP10", "from": 1999, "to": 2005,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS", "suspension": "STEEL", "versions": [
+        {"id": "1.0-1.3", "name": "1.0 / 1.3 VVT-i", "power": "65–87 hp", "engine": "toy-sz-nz"},
+        {"id": "1.4-d4d", "name": "1.4 D-4D", "power": "75 hp", "engine": "toy-1nd", "adBlue": false, "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "yaris-xp90", "name": "Yaris", "gen": "XP90", "from": 2005, "to": 2011,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VVT-i", "power": "69 hp", "engine": "toy-1kr"},
+        {"id": "1.3-2sz", "name": "1.3 VVT-i (2005–2009)", "power": "87 hp", "engine": "toy-sz-nz"},
+        {"id": "1.33", "name": "1.33 Dual VVT-i (2009–2011)", "power": "101 hp", "engine": "toy-1nr-2nr"},
+        {"id": "1.4-d4d", "name": "1.4 D-4D", "power": "90 hp", "engine": "toy-1nd", "adBlue": false}
+      ]},
+      {"id": "yaris-xp130", "name": "Yaris", "gen": "XP130", "from": 2011, "to": 2020,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VVT-i", "power": "69–72 hp", "engine": "toy-1kr", "gearbox": ["MANUAL"]},
+        {"id": "1.33-1.5", "name": "1.33 / 1.5 Dual VVT-i", "power": "99–111 hp", "engine": "toy-1nr-2nr", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "hybrid", "name": "1.5 Hybrid", "power": "100 hp", "engine": "toy-hybrid-1.5-nz", "gearbox": ["CVT"]},
+        {"id": "1.4-d4d", "name": "1.4 D-4D", "power": "90 hp", "engine": "toy-1nd", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "yaris-xp210", "name": "Yaris", "gen": "XP210", "from": 2020, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VVT-i", "power": "72 hp", "engine": "toy-1kr", "gearbox": ["MANUAL"]},
+        {"id": "1.5", "name": "1.5 (no hybrid)", "power": "125 hp", "engine": "toy-m15a", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "hybrid", "name": "1.5 Hybrid", "power": "116–130 hp", "engine": "toy-hybrid-1.5-m15", "gearbox": ["CVT"]}
+      ]},
+      {"id": "yaris-cross", "name": "Yaris Cross", "gen": "", "from": 2021, "to": null,
+       "gearbox": ["CVT"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "hybrid", "name": "1.5 Hybrid", "power": "116–130 hp", "engine": "toy-hybrid-1.5-m15", "drive": ["FWD"]},
+        {"id": "hybrid-awd", "name": "1.5 Hybrid AWD-i", "power": "116–130 hp", "engine": "toy-hybrid-1.5-m15", "drive": ["AWD"]}
+      ]},
+      {"id": "aygo-ab10", "name": "Aygo", "gen": "AB10", "from": 2005, "to": 2014,
+       "drive": ["FWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VVT-i", "power": "68 hp", "engine": "toy-1kr", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.4-d", "name": "1.4 D-4D", "power": "54 hp", "engine": "psa-dv4", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "aygo-ab40", "name": "Aygo", "gen": "AB40", "from": 2014, "to": 2022,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VVT-i", "power": "69–72 hp", "engine": "toy-1kr"}
+      ]},
+      {"id": "aygo-x", "name": "Aygo X", "gen": "", "from": 2022, "to": null,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "CVT"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VVT-i", "power": "72 hp", "engine": "toy-1kr"}
+      ]},
+      {"id": "corolla-e12", "name": "Corolla", "gen": "E12", "from": 2002, "to": 2007,
+       "drive": ["FWD"], "suspension": "STEEL", "versions": [
+        {"id": "petrol", "name": "1.4 / 1.6 / 1.8 VVT-i", "power": "97–192 hp", "engine": "toy-zz", "gearbox": ["MANUAL", "AUTOMATED_MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-d4d", "name": "1.4 D-4D", "power": "90 hp", "engine": "toy-1nd", "adBlue": false, "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "2.0-d4d", "name": "2.0 D-4D (2002–2006)", "power": "90–116 hp", "engine": "toy-1cd", "gearbox": ["MANUAL"]},
+        {"id": "2.2-d4d", "name": "2.2 D-4D (2005–2007)", "power": "136–177 hp", "engine": "toy-ad", "adBlue": false, "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "auris-e150", "name": "Auris", "gen": "E150", "from": 2006, "to": 2012,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.33", "name": "1.33 Dual VVT-i", "power": "101 hp", "engine": "toy-1nr-2nr", "gearbox": ["MANUAL"]},
+        {"id": "1.4-1.6-zz", "name": "1.4 / 1.6 VVT-i (2006–2009)", "power": "97–124 hp", "engine": "toy-zz", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-zr", "name": "1.6 Valvematic (2009–2012)", "power": "132 hp", "engine": "toy-zr", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "hybrid", "name": "1.8 Hybrid (2010–2012)", "power": "136 hp", "engine": "toy-hybrid-1.8", "gearbox": ["CVT"]},
+        {"id": "1.4-d4d", "name": "1.4 D-4D", "power": "90 hp", "engine": "toy-1nd", "adBlue": false, "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "2.0-2.2-d4d", "name": "2.0 / 2.2 D-4D", "power": "126–177 hp", "engine": "toy-ad", "adBlue": false, "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "auris-e180", "name": "Auris", "gen": "E180", "from": 2012, "to": 2018,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.33", "name": "1.33 Dual VVT-i", "power": "99 hp", "engine": "toy-1nr-2nr", "gearbox": ["MANUAL"]},
+        {"id": "1.6", "name": "1.6 Valvematic", "power": "132 hp", "engine": "toy-zr", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "1.2t", "name": "1.2 Turbo (2015–2018)", "power": "116 hp", "engine": "toy-8nr", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "hybrid", "name": "1.8 Hybrid", "power": "136 hp", "engine": "toy-hybrid-1.8", "gearbox": ["CVT"]},
+        {"id": "1.4-d4d", "name": "1.4 D-4D", "power": "90 hp", "engine": "toy-1nd", "gearbox": ["MANUAL"]},
+        {"id": "1.6-d4d", "name": "1.6 D-4D (2015–2018)", "power": "112 hp", "engine": "toy-bmw-diesel", "gearbox": ["MANUAL"]},
+        {"id": "2.0-d4d", "name": "2.0 D-4D (2012–2015)", "power": "124 hp", "engine": "toy-ad", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "corolla-e210", "name": "Corolla", "gen": "E210", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2t", "name": "1.2 Turbo", "power": "116 hp", "engine": "toy-8nr", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "hybrid-1.8", "name": "1.8 Hybrid", "power": "122–140 hp", "engine": "toy-hybrid-1.8", "gearbox": ["CVT"]},
+        {"id": "hybrid-2.0", "name": "2.0 Hybrid", "power": "184–196 hp", "engine": "toy-hybrid-2.0", "gearbox": ["CVT"]}
+      ]},
+      {"id": "prius-xw20", "name": "Prius", "gen": "XW20", "from": 2003, "to": 2009,
+       "drive": ["FWD"], "gearbox": ["CVT"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "hybrid", "name": "1.5 Hybrid", "power": "113 hp", "engine": "toy-hybrid-1.5-nz"}
+      ]},
+      {"id": "prius-xw30", "name": "Prius", "gen": "XW30", "from": 2009, "to": 2015,
+       "drive": ["FWD"], "gearbox": ["CVT"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "hybrid", "name": "1.8 Hybrid", "power": "136 hp", "engine": "toy-hybrid-1.8"},
+        {"id": "plugin", "name": "Plug-in Hybrid (2012–2015)", "power": "136 hp", "engine": "toy-phev"}
+      ]},
+      {"id": "prius-xw50", "name": "Prius", "gen": "XW50", "from": 2015, "to": 2022,
+       "drive": ["FWD"], "gearbox": ["CVT"], "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "hybrid", "name": "1.8 Hybrid", "power": "122 hp", "engine": "toy-hybrid-1.8"},
+        {"id": "plugin", "name": "Plug-in Hybrid", "power": "122 hp", "engine": "toy-phev"}
+      ]},
+      {"id": "c-hr-ax10", "name": "C-HR", "gen": "AX10", "from": 2016, "to": 2023,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2t", "name": "1.2 Turbo", "power": "116 hp", "engine": "toy-8nr", "gearbox": ["MANUAL", "CVT"], "drive": ["FWD", "AWD"]},
+        {"id": "hybrid-1.8", "name": "1.8 Hybrid", "power": "122 hp", "engine": "toy-hybrid-1.8", "gearbox": ["CVT"], "drive": ["FWD"]},
+        {"id": "hybrid-2.0", "name": "2.0 Hybrid (2019–2023)", "power": "184 hp", "engine": "toy-hybrid-2.0", "gearbox": ["CVT"], "drive": ["FWD"]}
+      ]},
+      {"id": "c-hr-ax20", "name": "C-HR", "gen": "AX20", "from": 2023, "to": null,
+       "gearbox": ["CVT"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "hybrid-1.8", "name": "1.8 Hybrid", "power": "140 hp", "engine": "toy-hybrid-1.8", "drive": ["FWD"]},
+        {"id": "hybrid-2.0", "name": "2.0 Hybrid", "power": "197 hp", "engine": "toy-hybrid-2.0", "drive": ["FWD", "AWD"]},
+        {"id": "plugin", "name": "2.0 Plug-in Hybrid", "power": "223 hp", "engine": "toy-phev", "drive": ["FWD"]}
+      ]},
+      {"id": "rav4-xa20", "name": "RAV4", "gen": "XA20", "from": 2000, "to": 2005,
+       "gearbox": ["MANUAL", "AUTOMATIC"], "suspension": "STEEL", "versions": [
+        {"id": "petrol", "name": "1.8 / 2.0 VVT-i", "power": "125–150 hp", "engine": "toy-az", "drive": ["FWD", "AWD"]},
+        {"id": "2.0-d4d", "name": "2.0 D-4D", "power": "116 hp", "engine": "toy-1cd", "gearbox": ["MANUAL"], "drive": ["AWD"]}
+      ]},
+      {"id": "rav4-xa30", "name": "RAV4", "gen": "XA30", "from": 2005, "to": 2012,
+       "gearbox": ["MANUAL", "AUTOMATIC"], "suspension": "STEEL", "versions": [
+        {"id": "2.0", "name": "2.0 VVT-i", "power": "152–158 hp", "engine": "toy-az", "drive": ["FWD", "AWD"]},
+        {"id": "2.2-d4d", "name": "2.2 D-4D", "power": "136–177 hp", "engine": "toy-ad", "adBlue": false, "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "rav4-xa40", "name": "RAV4", "gen": "XA40", "from": 2012, "to": 2018,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "2.0", "name": "2.0 Valvematic", "power": "151 hp", "engine": "toy-zr", "gearbox": ["MANUAL", "CVT"], "drive": ["FWD", "AWD"]},
+        {"id": "hybrid", "name": "2.5 Hybrid (2015–2018)", "power": "197 hp", "engine": "toy-hybrid-2.5", "gearbox": ["CVT"], "drive": ["FWD", "AWD"]},
+        {"id": "2.0-2.2-d4d", "name": "2.0 / 2.2 D-4D (2012–2015)", "power": "124–150 hp", "engine": "toy-ad", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "2.0-d4d-bmw", "name": "2.0 D-4D (2015–2018)", "power": "143 hp", "engine": "toy-bmw-diesel", "gearbox": ["MANUAL"], "drive": ["FWD"]}
+      ]},
+      {"id": "rav4-xa50", "name": "RAV4", "gen": "XA50", "from": 2018, "to": null,
+       "gearbox": ["CVT"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "hybrid", "name": "2.5 Hybrid", "power": "218–222 hp", "engine": "toy-hybrid-2.5", "drive": ["FWD", "AWD"]},
+        {"id": "plugin", "name": "2.5 Plug-in Hybrid", "power": "306 hp", "engine": "toy-phev", "drive": ["AWD"]}
+      ]}
+    ]},
+    {"id": "renault", "name": "Renault", "models": [
+      {"id": "clio-2", "name": "Clio", "gen": "II", "from": 1998, "to": 2012,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "suspension": "STEEL", "versions": [
+        {"id": "1.2-8v", "name": "1.2 8v", "power": "58–60 hp", "engine": "ren-d7f", "rearBrakes": "DRUMS"},
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "75 hp", "engine": "ren-d4f", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "95–110 hp", "engine": "ren-k4j-k4m", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "65–100 hp", "engine": "ren-k9k", "adBlue": false},
+        {"id": "1.9-dci", "name": "1.9 dCi", "power": "80 hp", "engine": "ren-f9q"}
+      ]},
+      {"id": "clio-3", "name": "Clio", "gen": "III", "from": 2005, "to": 2014,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "75 hp", "engine": "ren-d4f", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.2-tce", "name": "1.2 TCe", "power": "100 hp", "engine": "ren-d4ft", "rearBrakes": "DRUMS"},
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "98–128 hp", "engine": "ren-k4j-k4m", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "rs", "name": "RS 2.0 16v", "power": "197–203 hp", "engine": "ren-f4r"},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "68–106 hp", "engine": "ren-k9k", "adBlue": false}
+      ]},
+      {"id": "clio-4", "name": "Clio", "gen": "IV", "from": 2012, "to": 2019,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "73–75 hp", "engine": "ren-d4f", "rearBrakes": "DRUMS"},
+        {"id": "1.2-lpg", "name": "1.2 16v GPL (LPG)", "power": "75 hp", "engine": "ren-d4f-lpg", "rearBrakes": "DRUMS"},
+        {"id": "0.9-tce", "name": "0.9 TCe", "power": "90 hp", "engine": "ren-h4bt", "rearBrakes": "DRUMS"},
+        {"id": "0.9-tce-lpg", "name": "0.9 TCe GPL (LPG)", "power": "90 hp", "engine": "ren-h4bt-lpg", "rearBrakes": "DRUMS"},
+        {"id": "1.2-tce", "name": "1.2 TCe", "power": "118–120 hp", "engine": "ren-h5ft", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "75–110 hp", "engine": "ren-k9k", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "clio-5", "name": "Clio", "gen": "V", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-sce", "name": "1.0 SCe", "power": "65–75 hp", "engine": "ren-h4d", "gearbox": ["MANUAL"]},
+        {"id": "1.0-tce", "name": "1.0 TCe", "power": "90–100 hp", "engine": "ren-h4dt", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "1.0-tce-lpg", "name": "1.0 TCe ECO-G (LPG)", "power": "100 hp", "engine": "ren-h4dt-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.3-tce", "name": "1.3 TCe", "power": "130–140 hp", "engine": "ren-h5h", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "e-tech", "name": "E-Tech full hybrid", "power": "140–145 hp", "engine": "ren-etech", "gearbox": ["AUTOMATIC"]},
+        {"id": "1.5-bluedci", "name": "1.5 Blue dCi", "power": "85–115 hp", "engine": "ren-k9k-blue", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "twingo-1", "name": "Twingo", "gen": "I", "from": 1993, "to": 2007,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS", "suspension": "STEEL", "versions": [
+        {"id": "1.2-8v", "name": "1.2 8v", "power": "58–60 hp", "engine": "ren-d7f"},
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "75 hp", "engine": "ren-d4f"}
+      ]},
+      {"id": "twingo-2", "name": "Twingo", "gen": "II", "from": 2007, "to": 2014,
+       "drive": ["FWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-8v", "name": "1.2 8v", "power": "58–60 hp", "engine": "ren-d7f", "gearbox": ["MANUAL"]},
+        {"id": "1.2-16v", "name": "1.2 16v", "power": "75 hp", "engine": "ren-d4f", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.2-tce", "name": "1.2 TCe", "power": "100 hp", "engine": "ren-d4ft", "gearbox": ["MANUAL"]},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "64–85 hp", "engine": "ren-k9k", "adBlue": false, "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "twingo-3", "name": "Twingo", "gen": "III", "from": 2014, "to": 2024,
+       "drive": ["RWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-sce", "name": "1.0 SCe", "power": "65–75 hp", "engine": "ren-h4d", "gearbox": ["MANUAL"]},
+        {"id": "0.9-tce", "name": "0.9 TCe", "power": "90–110 hp", "engine": "ren-h4bt", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "electric", "name": "Electric / E-Tech", "power": "82 hp", "engine": "electric"}
+      ]},
+      {"id": "megane-2", "name": "Mégane", "gen": "II", "from": 2002, "to": 2009,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "98–115 hp", "engine": "ren-k4j-k4m", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0", "name": "2.0 16v", "power": "135 hp", "engine": "ren-f4r", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "rs", "name": "RS 2.0 Turbo", "power": "225–230 hp", "engine": "ren-f4rt"},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "82–106 hp", "engine": "ren-k9k", "adBlue": false},
+        {"id": "1.9-dci", "name": "1.9 dCi", "power": "120–130 hp", "engine": "ren-f9q"},
+        {"id": "2.0-dci", "name": "2.0 dCi", "power": "150 hp", "engine": "ren-m9r", "adBlue": false}
+      ]},
+      {"id": "megane-3", "name": "Mégane", "gen": "III", "from": 2008, "to": 2016,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 16v", "power": "100–110 hp", "engine": "ren-k4j-k4m", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "1.2-tce", "name": "1.2 TCe (2012–2016)", "power": "115–130 hp", "engine": "ren-h5ft", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "rs", "name": "RS 2.0 Turbo", "power": "250–275 hp", "engine": "ren-f4rt"},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "86–110 hp", "engine": "ren-k9k", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.6-dci", "name": "1.6 dCi (2011–2016)", "power": "130 hp", "engine": "ren-r9m"},
+        {"id": "1.9-dci", "name": "1.9 dCi (2008–2011)", "power": "130 hp", "engine": "ren-f9q"}
+      ]},
+      {"id": "megane-4", "name": "Mégane", "gen": "IV", "from": 2016, "to": 2023,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-tce", "name": "1.2 TCe (2016–2018)", "power": "100–130 hp", "engine": "ren-h5ft", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.3-tce", "name": "1.3 TCe (2018–2023)", "power": "115–160 hp", "engine": "ren-h5h", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "e-tech-phev", "name": "E-Tech plug-in hybrid", "power": "160 hp", "engine": "ren-etech-phev", "gearbox": ["AUTOMATIC"]},
+        {"id": "1.5-dci", "name": "1.5 dCi (2016–2018)", "power": "90–110 hp", "engine": "ren-k9k", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.5-bluedci", "name": "1.5 Blue dCi (2018–2023)", "power": "95–115 hp", "engine": "ren-k9k-blue", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.6-dci", "name": "1.6 dCi (2016–2018)", "power": "130–165 hp", "engine": "ren-r9m", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.7-bluedci", "name": "1.7 Blue dCi (2018–2020)", "power": "150 hp", "engine": "ren-r9n-blue", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "megane-etech", "name": "Mégane E-Tech Electric", "gen": "", "from": 2022, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "electric", "name": "EV40 / EV60", "power": "130–220 hp", "engine": "electric"}
+      ]},
+      {"id": "scenic-2", "name": "Scénic", "gen": "II", "from": 2003, "to": 2009,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "98–115 hp", "engine": "ren-k4j-k4m", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0", "name": "2.0 16v", "power": "135 hp", "engine": "ren-f4r", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "82–106 hp", "engine": "ren-k9k", "adBlue": false},
+        {"id": "1.9-dci", "name": "1.9 dCi", "power": "120–130 hp", "engine": "ren-f9q"}
+      ]},
+      {"id": "scenic-3", "name": "Scénic", "gen": "III", "from": 2009, "to": 2016,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 16v", "power": "110 hp", "engine": "ren-k4j-k4m"},
+        {"id": "1.2-tce", "name": "1.2 TCe (2012–2016)", "power": "115–130 hp", "engine": "ren-h5ft"},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "95–110 hp", "engine": "ren-k9k", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.6-dci", "name": "1.6 dCi (2011–2016)", "power": "130 hp", "engine": "ren-r9m"},
+        {"id": "1.9-dci", "name": "1.9 dCi (2009–2011)", "power": "130 hp", "engine": "ren-f9q"}
+      ]},
+      {"id": "captur-1", "name": "Captur", "gen": "I", "from": 2013, "to": 2019,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "0.9-tce", "name": "0.9 TCe", "power": "90 hp", "engine": "ren-h4bt", "gearbox": ["MANUAL"]},
+        {"id": "0.9-tce-lpg", "name": "0.9 TCe GPL (LPG)", "power": "90 hp", "engine": "ren-h4bt-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.2-tce", "name": "1.2 TCe", "power": "118–120 hp", "engine": "ren-h5ft", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.3-tce", "name": "1.3 TCe (2018–2019)", "power": "130–150 hp", "engine": "ren-h5h", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.5-dci", "name": "1.5 dCi", "power": "90–110 hp", "engine": "ren-k9k", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "captur-2", "name": "Captur", "gen": "II", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-tce", "name": "1.0 TCe", "power": "90–100 hp", "engine": "ren-h4dt", "gearbox": ["MANUAL"]},
+        {"id": "1.0-tce-lpg", "name": "1.0 TCe ECO-G (LPG)", "power": "100 hp", "engine": "ren-h4dt-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.3-tce", "name": "1.3 TCe (2019–2021)", "power": "130–155 hp", "engine": "ren-h5h", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.3-tce-mhev", "name": "1.3 TCe mild hybrid (2021–)", "power": "140–160 hp", "engine": "ren-h5h-mhev", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "e-tech", "name": "E-Tech full hybrid", "power": "145 hp", "engine": "ren-etech", "gearbox": ["AUTOMATIC"]},
+        {"id": "e-tech-phev", "name": "E-Tech plug-in hybrid", "power": "160 hp", "engine": "ren-etech-phev", "gearbox": ["AUTOMATIC"]},
+        {"id": "1.5-bluedci", "name": "1.5 Blue dCi", "power": "95–115 hp", "engine": "ren-k9k-blue", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "kadjar", "name": "Kadjar", "gen": "", "from": 2015, "to": 2022,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-tce", "name": "1.2 TCe (2015–2018)", "power": "130 hp", "engine": "ren-h5ft", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD"]},
+        {"id": "1.3-tce", "name": "1.3 TCe (2018–2022)", "power": "140–160 hp", "engine": "ren-h5h", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD"]},
+        {"id": "1.5-dci", "name": "1.5 dCi (2015–2018)", "power": "110 hp", "engine": "ren-k9k", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD"]},
+        {"id": "1.5-bluedci", "name": "1.5 Blue dCi (2018–2022)", "power": "115 hp", "engine": "ren-k9k-blue", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD"]},
+        {"id": "1.6-dci", "name": "1.6 dCi (2015–2018)", "power": "130 hp", "engine": "ren-r9m", "gearbox": ["MANUAL"], "drive": ["FWD", "AWD"]},
+        {"id": "1.7-bluedci", "name": "1.7 Blue dCi (2018–2022)", "power": "150 hp", "engine": "ren-r9n-blue", "gearbox": ["MANUAL"], "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "austral", "name": "Austral", "gen": "", "from": 2022, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.3-tce-mhev", "name": "1.3 TCe mild hybrid", "power": "140–160 hp", "engine": "ren-h5h-mhev", "gearbox": ["MANUAL", "CVT"]},
+        {"id": "e-tech", "name": "E-Tech full hybrid 200", "power": "200 hp", "engine": "ren-etech-1.2", "gearbox": ["AUTOMATIC"]}
+      ]},
+      {"id": "arkana", "name": "Arkana", "gen": "", "from": 2021, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.3-tce-mhev", "name": "1.3 TCe mild hybrid", "power": "140–160 hp", "engine": "ren-h5h-mhev", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "e-tech", "name": "E-Tech full hybrid", "power": "145 hp", "engine": "ren-etech", "gearbox": ["AUTOMATIC"]}
+      ]},
+      {"id": "zoe", "name": "Zoe", "gen": "", "from": 2012, "to": 2024,
+       "drive": ["FWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "electric", "name": "Electric", "power": "88–135 hp", "engine": "electric"}
+      ]}
+    ]},
+    {"id": "peugeot", "name": "Peugeot", "models": [
+      {"id": "107", "name": "107", "gen": "", "from": 2005, "to": 2014,
+       "drive": ["FWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0", "power": "68 hp", "engine": "toy-1kr", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.4-hdi", "name": "1.4 HDi", "power": "54 hp", "engine": "psa-dv4", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "108", "name": "108", "gen": "", "from": 2014, "to": 2021,
+       "drive": ["FWD"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0", "name": "1.0 VTi", "power": "68–72 hp", "engine": "toy-1kr", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.2", "name": "1.2 PureTech", "power": "82 hp", "engine": "psa-eb-na", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "206", "name": "206", "gen": "", "from": 1998, "to": 2012,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "suspension": "STEEL", "versions": [
+        {"id": "1.1-1.4", "name": "1.1 / 1.4 8v", "power": "60–75 hp", "engine": "psa-tu-8v", "rearBrakes": "DRUMS", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "16v", "name": "1.4 / 1.6 16v", "power": "88–110 hp", "engine": "psa-16v", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0", "name": "2.0 16v (GTI / RC)", "power": "136–177 hp", "engine": "psa-ew10"},
+        {"id": "1.4-hdi", "name": "1.4 HDi", "power": "68–70 hp", "engine": "psa-dv4"},
+        {"id": "1.6-hdi", "name": "1.6 HDi", "power": "90–110 hp", "engine": "psa-dv6"},
+        {"id": "2.0-hdi", "name": "2.0 HDi", "power": "90 hp", "engine": "psa-dw10"}
+      ]},
+      {"id": "207", "name": "207", "gen": "", "from": 2006, "to": 2014,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-8v", "name": "1.4 8v", "power": "73–75 hp", "engine": "psa-tu-8v", "rearBrakes": "DRUMS"},
+        {"id": "1.4-16v", "name": "1.4 16v", "power": "88–90 hp", "engine": "psa-16v", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "vti", "name": "1.4 / 1.6 VTi", "power": "95–120 hp", "engine": "psa-ep-vti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "thp", "name": "1.6 THP", "power": "150–175 hp", "engine": "psa-ep-thp"},
+        {"id": "1.4-hdi", "name": "1.4 HDi", "power": "68–70 hp", "engine": "psa-dv4"},
+        {"id": "1.6-hdi", "name": "1.6 HDi", "power": "90–112 hp", "engine": "psa-dv6"}
+      ]},
+      {"id": "208-1", "name": "208", "gen": "I", "from": 2012, "to": 2019,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-1.2-na", "name": "1.0 / 1.2 VTi PureTech", "power": "68–82 hp", "engine": "psa-eb-na", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo (2014–2019)", "power": "100–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "vti", "name": "1.4 / 1.6 VTi (2012–2015)", "power": "95–120 hp", "engine": "psa-ep-vti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "gti", "name": "GTi 1.6 THP", "power": "200–208 hp", "engine": "psa-ep-thp", "gearbox": ["MANUAL"]},
+        {"id": "1.4-hdi", "name": "1.4 HDi (2012–2015)", "power": "68 hp", "engine": "psa-dv4", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-ehdi", "name": "1.6 e-HDi (2012–2014)", "power": "92–115 hp", "engine": "psa-dv6", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-bluehdi", "name": "1.6 BlueHDi (2014–2018)", "power": "75–120 hp", "engine": "psa-dv6-bluehdi", "gearbox": ["MANUAL"]},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi (2018–2019)", "power": "100 hp", "engine": "psa-dv5", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "208-2", "name": "208", "gen": "II", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-na", "name": "1.2 PureTech 75", "power": "75 hp", "engine": "psa-eb-na", "gearbox": ["MANUAL"]},
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo (2019–2023)", "power": "100–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid (2024–)", "power": "100–145 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi", "power": "100–102 hp", "engine": "psa-dv5", "gearbox": ["MANUAL"]},
+        {"id": "e-208", "name": "e-208", "power": "136–156 hp", "engine": "electric"}
+      ]},
+      {"id": "307", "name": "307", "gen": "", "from": 2001, "to": 2008,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-8v", "name": "1.4 8v", "power": "75 hp", "engine": "psa-tu-8v"},
+        {"id": "16v", "name": "1.4 / 1.6 16v", "power": "88–110 hp", "engine": "psa-16v", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0", "name": "2.0 16v", "power": "136–177 hp", "engine": "psa-ew10", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-hdi", "name": "1.4 HDi", "power": "68–70 hp", "engine": "psa-dv4"},
+        {"id": "1.6-hdi", "name": "1.6 HDi", "power": "90–110 hp", "engine": "psa-dv6"},
+        {"id": "2.0-hdi", "name": "2.0 HDi", "power": "90–136 hp", "engine": "psa-dw10"}
+      ]},
+      {"id": "308-1", "name": "308", "gen": "I", "from": 2007, "to": 2013,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "vti", "name": "1.4 / 1.6 VTi", "power": "95–120 hp", "engine": "psa-ep-vti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "thp", "name": "1.6 THP", "power": "140–200 hp", "engine": "psa-ep-thp", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.6-hdi", "name": "1.6 HDi / e-HDi", "power": "90–112 hp", "engine": "psa-dv6", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "2.0-hdi", "name": "2.0 HDi", "power": "136–163 hp", "engine": "psa-dw10", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "308-2", "name": "308", "gen": "II", "from": 2013, "to": 2021,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo", "power": "110–130 hp", "engine": "psa-eb-turbo"},
+        {"id": "thp", "name": "1.6 THP / PureTech", "power": "125–270 hp", "engine": "psa-ep-thp"},
+        {"id": "1.6-ehdi", "name": "1.6 e-HDi (2013–2014)", "power": "92–115 hp", "engine": "psa-dv6"},
+        {"id": "1.6-bluehdi", "name": "1.6 BlueHDi (2014–2018)", "power": "100–120 hp", "engine": "psa-dv6-bluehdi"},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi (2018–2021)", "power": "100–130 hp", "engine": "psa-dv5"},
+        {"id": "2.0-bluehdi", "name": "2.0 BlueHDi", "power": "150–180 hp", "engine": "psa-dw10-bluehdi"}
+      ]},
+      {"id": "308-3", "name": "308", "gen": "III", "from": 2021, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo (2021–2023)", "power": "110–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid (2024–)", "power": "136–145 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "phev", "name": "Hybrid plug-in", "power": "180–225 hp", "engine": "psa-phev", "gearbox": ["AUTOMATIC"]},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi", "power": "130 hp", "engine": "psa-dv5", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "e-308", "name": "e-308", "power": "156 hp", "engine": "electric"}
+      ]},
+      {"id": "2008-1", "name": "2008", "gen": "I", "from": 2013, "to": 2019,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-na", "name": "1.2 VTi PureTech", "power": "82 hp", "engine": "psa-eb-na", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo", "power": "110–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.6-vti", "name": "1.6 VTi (2013–2015)", "power": "120 hp", "engine": "psa-ep-vti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.6-ehdi", "name": "1.6 e-HDi (2013–2014)", "power": "92–115 hp", "engine": "psa-dv6", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-bluehdi", "name": "1.6 BlueHDi (2014–2018)", "power": "75–120 hp", "engine": "psa-dv6-bluehdi", "gearbox": ["MANUAL"]},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi (2018–2019)", "power": "100–120 hp", "engine": "psa-dv5", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "2008-2", "name": "2008", "gen": "II", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo (2019–2023)", "power": "100–155 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid (2024–)", "power": "136–145 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi", "power": "100–130 hp", "engine": "psa-dv5", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "e-2008", "name": "e-2008", "power": "136–156 hp", "engine": "electric"}
+      ]},
+      {"id": "3008-1", "name": "3008", "gen": "I", "from": 2009, "to": 2016,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "suspension": "STEEL", "versions": [
+        {"id": "1.6-vti", "name": "1.6 VTi", "power": "120 hp", "engine": "psa-ep-vti"},
+        {"id": "1.6-thp", "name": "1.6 THP", "power": "150–156 hp", "engine": "psa-ep-thp"},
+        {"id": "1.6-hdi", "name": "1.6 HDi / e-HDi", "power": "110–115 hp", "engine": "psa-dv6", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "1.6-bluehdi", "name": "1.6 BlueHDi (2014–2016)", "power": "120 hp", "engine": "psa-dv6-bluehdi"},
+        {"id": "2.0-hdi", "name": "2.0 HDi (2009–2014)", "power": "150–163 hp", "engine": "psa-dw10"},
+        {"id": "2.0-bluehdi", "name": "2.0 BlueHDi (2014–2016)", "power": "150 hp", "engine": "psa-dw10-bluehdi"},
+        {"id": "hybrid4", "name": "HYbrid4 diesel hybrid", "power": "200 hp", "engine": "psa-dw10-hybrid4", "gearbox": ["AUTOMATED_MANUAL"], "drive": ["AWD"]}
+      ]},
+      {"id": "3008-2", "name": "3008", "gen": "II", "from": 2016, "to": 2023,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 PureTech turbo", "power": "130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "1.6-thp", "name": "1.6 THP / PureTech", "power": "165–180 hp", "engine": "psa-ep-thp", "gearbox": ["AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "phev", "name": "Hybrid / Hybrid4 plug-in", "power": "225–300 hp", "engine": "psa-phev", "gearbox": ["AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.6-bluehdi", "name": "1.6 BlueHDi (2016–2018)", "power": "100–120 hp", "engine": "psa-dv6-bluehdi", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "1.5-bluehdi", "name": "1.5 BlueHDi (2018–2023)", "power": "130 hp", "engine": "psa-dv5", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-bluehdi", "name": "2.0 BlueHDi", "power": "150–180 hp", "engine": "psa-dw10-bluehdi", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]}
+      ]}
+    ]},
+    {"id": "ford", "name": "Ford", "models": [
+      {"id": "ka-2", "name": "Ka", "gen": "Mk2", "from": 2008, "to": 2016,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "69 hp", "engine": "fiat-fire-1.2-8v"},
+        {"id": "1.3-tdci", "name": "1.3 TDCi", "power": "75 hp", "engine": "fiat-mjet-1.3", "adBlue": false}
+      ]},
+      {"id": "ka-plus", "name": "Ka+", "gen": "", "from": 2016, "to": 2020,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "rearBrakes": "DRUMS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2 Ti-VCT", "power": "70–85 hp", "engine": "ford-sigma"},
+        {"id": "1.5-tdci", "name": "1.5 TDCi (2018–2020)", "power": "95 hp", "engine": "ford-1.5-tdci"}
+      ]},
+      {"id": "fiesta-5", "name": "Fiesta", "gen": "Mk5", "from": 2002, "to": 2008,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.3", "name": "1.3 8v", "power": "60–70 hp", "engine": "ford-1.3-ohv", "rearBrakes": "DRUMS"},
+        {"id": "1.25-1.4", "name": "1.25 / 1.4 16v", "power": "75–80 hp", "engine": "ford-sigma", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.6", "name": "1.6 16v", "power": "100 hp", "engine": "ford-sigma"},
+        {"id": "1.4-tdci", "name": "1.4 TDCi", "power": "68 hp", "engine": "ford-1.4-tdci"},
+        {"id": "1.6-tdci", "name": "1.6 TDCi", "power": "90 hp", "engine": "ford-1.6-tdci"}
+      ]},
+      {"id": "fiesta-6", "name": "Fiesta", "gen": "Mk6", "from": 2008, "to": 2017,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.25", "name": "1.25 16v", "power": "60–82 hp", "engine": "ford-sigma", "rearBrakes": "DRUMS"},
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "96–120 hp", "engine": "ford-sigma", "gearbox": ["MANUAL", "AUTOMATIC", "DUAL_CLUTCH"]},
+        {"id": "1.4-lpg", "name": "1.4 GPL (LPG)", "power": "92 hp", "engine": "ford-sigma-lpg"},
+        {"id": "1.0", "name": "1.0 (no turbo)", "power": "65–80 hp", "engine": "ford-1.0-tivct", "rearBrakes": "DRUMS"},
+        {"id": "1.0-ecoboost", "name": "1.0 EcoBoost", "power": "100–140 hp", "engine": "ford-1.0-ecoboost", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.4-tdci", "name": "1.4 TDCi", "power": "68–70 hp", "engine": "ford-1.4-tdci"},
+        {"id": "1.6-tdci", "name": "1.6 TDCi", "power": "90–95 hp", "engine": "ford-1.6-tdci"},
+        {"id": "1.5-tdci", "name": "1.5 TDCi (2013–2017)", "power": "75–95 hp", "engine": "ford-1.5-tdci"}
+      ]},
+      {"id": "fiesta-7", "name": "Fiesta", "gen": "Mk7", "from": 2017, "to": 2023,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.1", "name": "1.1 Ti-VCT", "power": "75–85 hp", "engine": "ford-1.1-tivct", "gearbox": ["MANUAL"], "rearBrakes": "DRUMS"},
+        {"id": "1.0-ecoboost", "name": "1.0 EcoBoost", "power": "95–140 hp", "engine": "ford-1.0-ecoboost", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.0-ecoboost-mhev", "name": "1.0 EcoBoost Hybrid (2020–2023)", "power": "125–155 hp", "engine": "ford-1.0-ecoboost-mhev", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "st", "name": "ST 1.5 EcoBoost", "power": "200 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL"]},
+        {"id": "1.5-tdci", "name": "1.5 TDCi (2017–2018)", "power": "85–120 hp", "engine": "ford-1.5-tdci", "gearbox": ["MANUAL"]},
+        {"id": "1.5-ecoblue", "name": "1.5 EcoBlue (2018–2023)", "power": "85–120 hp", "engine": "ford-1.5-ecoblue", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "focus-1", "name": "Focus", "gen": "Mk1", "from": 1998, "to": 2004,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "75–100 hp", "engine": "ford-sigma"},
+        {"id": "1.8-2.0", "name": "1.8 / 2.0 16v", "power": "115–131 hp", "engine": "ford-zetec-e"},
+        {"id": "1.8-tdci", "name": "1.8 TDDi / TDCi", "power": "75–115 hp", "engine": "ford-1.8-tdci", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "focus-2", "name": "Focus", "gen": "Mk2", "from": 2004, "to": 2011,
+       "drive": ["FWD"], "gearbox": ["MANUAL"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-1.6", "name": "1.4 / 1.6 16v", "power": "80–115 hp", "engine": "ford-sigma", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.8-2.0", "name": "1.8 / 2.0 16v", "power": "125–145 hp", "engine": "ford-duratec-he", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "st", "name": "ST / RS 2.5", "power": "225–305 hp", "engine": "ford-2.5-turbo"},
+        {"id": "1.6-tdci", "name": "1.6 TDCi", "power": "90–110 hp", "engine": "ford-1.6-tdci", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.8-tdci", "name": "1.8 TDCi", "power": "115 hp", "engine": "ford-1.8-tdci"},
+        {"id": "2.0-tdci", "name": "2.0 TDCi", "power": "136 hp", "engine": "ford-2.0-tdci", "gearbox": ["MANUAL", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "focus-3", "name": "Focus", "gen": "Mk3", "from": 2011, "to": 2018,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "DUAL_CLUTCH"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 Ti-VCT", "power": "85–125 hp", "engine": "ford-sigma"},
+        {"id": "1.0-ecoboost", "name": "1.0 EcoBoost", "power": "100–125 hp", "engine": "ford-1.0-ecoboost"},
+        {"id": "1.5-1.6-ecoboost", "name": "1.5 / 1.6 EcoBoost", "power": "150–182 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "st-rs", "name": "ST 2.0 / RS 2.3 EcoBoost", "power": "250–350 hp", "engine": "ford-ecoboost-2.0-2.3", "gearbox": ["MANUAL"], "drive": ["FWD", "AWD"]},
+        {"id": "1.6-tdci", "name": "1.6 TDCi (2011–2015)", "power": "95–115 hp", "engine": "ford-1.6-tdci"},
+        {"id": "1.5-tdci", "name": "1.5 TDCi (2014–2018)", "power": "95–120 hp", "engine": "ford-1.5-tdci"},
+        {"id": "2.0-tdci", "name": "2.0 TDCi (2011–2014)", "power": "115–163 hp", "engine": "ford-2.0-tdci"},
+        {"id": "2.0-tdci-e6", "name": "2.0 TDCi (2014–2018)", "power": "150–185 hp", "engine": "ford-2.0-tdci-e6"}
+      ]},
+      {"id": "focus-4", "name": "Focus", "gen": "Mk4", "from": 2018, "to": 2025,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-ecoboost", "name": "1.0 EcoBoost (2018–2020)", "power": "85–125 hp", "engine": "ford-1.0-ecoboost", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.0-ecoboost-mhev", "name": "1.0 EcoBoost Hybrid (2020–)", "power": "125–155 hp", "engine": "ford-1.0-ecoboost-mhev", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.5-ecoboost", "name": "1.5 EcoBoost", "power": "150–182 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "st", "name": "ST 2.3 EcoBoost", "power": "280 hp", "engine": "ford-ecoboost-2.0-2.3", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.5-ecoblue", "name": "1.5 EcoBlue", "power": "95–120 hp", "engine": "ford-1.5-ecoblue", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0-ecoblue", "name": "2.0 EcoBlue", "power": "150–190 hp", "engine": "ford-2.0-ecoblue", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "kuga-1", "name": "Kuga", "gen": "Mk1", "from": 2008, "to": 2012,
+       "suspension": "STEEL", "versions": [
+        {"id": "2.0-tdci", "name": "2.0 TDCi", "power": "136–163 hp", "engine": "ford-2.0-tdci", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD", "AWD"]},
+        {"id": "2.5", "name": "2.5 turbo", "power": "200 hp", "engine": "ford-2.5-turbo", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["AWD"]}
+      ]},
+      {"id": "kuga-2", "name": "Kuga", "gen": "Mk2", "from": 2012, "to": 2019,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "ecoboost", "name": "1.5 / 1.6 EcoBoost", "power": "120–182 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.5-tdci", "name": "1.5 TDCi (2016–2019)", "power": "120 hp", "engine": "ford-1.5-tdci", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-tdci", "name": "2.0 TDCi (2012–2014)", "power": "140–163 hp", "engine": "ford-2.0-tdci", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD", "AWD"]},
+        {"id": "2.0-tdci-e6", "name": "2.0 TDCi (2014–2019)", "power": "120–180 hp", "engine": "ford-2.0-tdci-e6", "gearbox": ["MANUAL", "DUAL_CLUTCH", "AUTOMATIC"], "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "kuga-3", "name": "Kuga", "gen": "Mk3", "from": 2019, "to": null,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.5-ecoboost", "name": "1.5 EcoBoost", "power": "120–150 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "hybrid", "name": "2.5 Full Hybrid", "power": "190 hp", "engine": "ford-hybrid", "gearbox": ["CVT"], "drive": ["FWD", "AWD"]},
+        {"id": "phev", "name": "2.5 Plug-in Hybrid", "power": "225–243 hp", "engine": "ford-phev", "gearbox": ["CVT"], "drive": ["FWD"]},
+        {"id": "1.5-ecoblue", "name": "1.5 EcoBlue", "power": "120 hp", "engine": "ford-1.5-ecoblue", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-ecoblue", "name": "2.0 EcoBlue", "power": "190 hp", "engine": "ford-2.0-ecoblue", "gearbox": ["AUTOMATIC"], "drive": ["AWD"]},
+        {"id": "2.0-ecoblue-mhev", "name": "2.0 EcoBlue mild hybrid", "power": "150 hp", "engine": "ford-2.0-ecoblue-mhev", "gearbox": ["MANUAL"], "drive": ["FWD"]}
+      ]},
+      {"id": "puma", "name": "Puma", "gen": "", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-ecoboost", "name": "1.0 EcoBoost", "power": "95–125 hp", "engine": "ford-1.0-ecoboost", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "1.0-ecoboost-mhev", "name": "1.0 EcoBoost Hybrid", "power": "125–155 hp", "engine": "ford-1.0-ecoboost-mhev", "gearbox": ["MANUAL", "DUAL_CLUTCH"]},
+        {"id": "st", "name": "ST 1.5 EcoBoost", "power": "200 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL"]},
+        {"id": "1.5-ecoblue", "name": "1.5 EcoBlue", "power": "120 hp", "engine": "ford-1.5-ecoblue", "gearbox": ["MANUAL"]},
+        {"id": "gen-e", "name": "Gen-E (electric)", "power": "168 hp", "engine": "electric"}
+      ]},
+      {"id": "mondeo-3", "name": "Mondeo", "gen": "Mk3", "from": 2000, "to": 2007,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "rearBrakes": "DISCS", "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.8-2.0", "name": "1.8 / 2.0 16v", "power": "110–145 hp", "engine": "ford-duratec-he"},
+        {"id": "tdci", "name": "2.0 / 2.2 TDCi", "power": "90–155 hp", "engine": "ford-duratorq", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "mondeo-4", "name": "Mondeo", "gen": "Mk4", "from": 2007, "to": 2014,
+       "drive": ["FWD"], "rearBrakes": "DISCS", "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 Ti-VCT", "power": "110–125 hp", "engine": "ford-sigma", "gearbox": ["MANUAL"]},
+        {"id": "2.0", "name": "2.0 16v", "power": "145 hp", "engine": "ford-duratec-he", "gearbox": ["MANUAL"]},
+        {"id": "2.0-ecoboost", "name": "2.0 EcoBoost", "power": "203–240 hp", "engine": "ford-ecoboost-2.0-2.3", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.6-tdci", "name": "1.6 TDCi (2010–2014)", "power": "115 hp", "engine": "ford-1.6-tdci", "gearbox": ["MANUAL"]},
+        {"id": "1.8-tdci", "name": "1.8 TDCi (2007–2010)", "power": "100–125 hp", "engine": "ford-1.8-tdci", "gearbox": ["MANUAL"]},
+        {"id": "2.0-tdci", "name": "2.0 TDCi", "power": "115–163 hp", "engine": "ford-2.0-tdci", "gearbox": ["MANUAL", "AUTOMATIC", "DUAL_CLUTCH"]}
+      ]},
+      {"id": "mondeo-5", "name": "Mondeo", "gen": "Mk5", "from": 2014, "to": 2022,
+       "rearBrakes": "DISCS", "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-ecoboost", "name": "1.0 EcoBoost", "power": "125 hp", "engine": "ford-1.0-ecoboost", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "ecoboost", "name": "1.5 EcoBoost", "power": "160–165 hp", "engine": "ford-ecoboost-1.5-1.6", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-ecoboost", "name": "2.0 EcoBoost", "power": "203–240 hp", "engine": "ford-ecoboost-2.0-2.3", "gearbox": ["AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "hybrid", "name": "2.0 Hybrid", "power": "187 hp", "engine": "ford-hybrid", "gearbox": ["CVT"], "drive": ["FWD"]},
+        {"id": "1.5-tdci", "name": "1.5 TDCi (2014–2018)", "power": "120 hp", "engine": "ford-1.5-tdci", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-tdci", "name": "2.0 TDCi (2014–2018)", "power": "150–210 hp", "engine": "ford-2.0-tdci-e6", "gearbox": ["MANUAL", "DUAL_CLUTCH"], "drive": ["FWD", "AWD"]},
+        {"id": "2.0-ecoblue", "name": "2.0 EcoBlue (2018–2022)", "power": "150–190 hp", "engine": "ford-2.0-ecoblue", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]}
+      ]}
+    ]},
+    {"id": "opel", "name": "Opel", "models": [
+      {"id": "corsa-c", "name": "Corsa", "gen": "C", "from": 2000, "to": 2006,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-1.2", "name": "1.0 12v / 1.2 16v", "power": "58–80 hp", "engine": "opel-family0", "rearBrakes": "DRUMS"},
+        {"id": "1.4-belt", "name": "1.4 16v (2000–2003)", "power": "90 hp", "engine": "opel-family1"},
+        {"id": "1.4-twinport", "name": "1.4 Twinport (2003–2006)", "power": "90 hp", "engine": "opel-family0"},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "70 hp", "engine": "fiat-mjet-1.3", "adBlue": false},
+        {"id": "1.7-cdti", "name": "1.7 DTI / CDTI", "power": "65–100 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "corsa-d", "name": "Corsa", "gen": "D", "from": 2006, "to": 2014,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.0-1.2", "name": "1.0 12v / 1.2 16v", "power": "60–85 hp", "engine": "opel-family0", "rearBrakes": "DRUMS"},
+        {"id": "1.4", "name": "1.4 16v", "power": "90–100 hp", "engine": "opel-family0", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "lpg", "name": "1.2 / 1.4 GPL Tech (LPG)", "power": "83–90 hp", "engine": "opel-family0-lpg", "gearbox": ["MANUAL"]},
+        {"id": "opc", "name": "1.6 Turbo (GSi / OPC)", "power": "150–210 hp", "engine": "opel-family1-turbo", "gearbox": ["MANUAL"]},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "75–95 hp", "engine": "fiat-mjet-1.3", "adBlue": false},
+        {"id": "1.7-cdti", "name": "1.7 CDTI", "power": "125–130 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "corsa-e", "name": "Corsa", "gen": "E", "from": 2014, "to": 2019,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-1.4", "name": "1.2 / 1.4", "power": "70–90 hp", "engine": "opel-family0", "gearbox": ["MANUAL", "AUTOMATED_MANUAL", "AUTOMATIC"]},
+        {"id": "lpg", "name": "1.4 GPL Tech (LPG)", "power": "90 hp", "engine": "opel-family0-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.4-turbo", "name": "1.4 Turbo", "power": "100–150 hp", "engine": "opel-1.4t", "gearbox": ["MANUAL"]},
+        {"id": "1.0-turbo", "name": "1.0 Turbo", "power": "90–115 hp", "engine": "opel-sidi-turbo", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]},
+        {"id": "opc", "name": "OPC 1.6 Turbo", "power": "207 hp", "engine": "opel-family1-turbo", "gearbox": ["MANUAL"]},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "75–95 hp", "engine": "fiat-mjet-1.3", "gearbox": ["MANUAL", "AUTOMATED_MANUAL"]}
+      ]},
+      {"id": "corsa-f", "name": "Corsa", "gen": "F", "from": 2019, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "75 hp", "engine": "psa-eb-na", "gearbox": ["MANUAL"]},
+        {"id": "1.2-turbo", "name": "1.2 Turbo (2019–2023)", "power": "100–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid (2024–)", "power": "100–136 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.5-diesel", "name": "1.5 Diesel", "power": "100–102 hp", "engine": "psa-dv5", "gearbox": ["MANUAL"]},
+        {"id": "corsa-e", "name": "Corsa Electric", "power": "136–156 hp", "engine": "electric"}
+      ]},
+      {"id": "astra-g", "name": "Astra", "gen": "G", "from": 1998, "to": 2004,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATIC"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2 16v", "power": "65–75 hp", "engine": "opel-family0", "gearbox": ["MANUAL"]},
+        {"id": "16v", "name": "1.4 / 1.6 / 1.8 16v", "power": "90–125 hp", "engine": "opel-family1"},
+        {"id": "2.0-turbo", "name": "2.0 Turbo (OPC / Coupé)", "power": "190–200 hp", "engine": "opel-family1-turbo", "gearbox": ["MANUAL"]},
+        {"id": "1.7", "name": "1.7 DTI / CDTI", "power": "75–80 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]},
+        {"id": "2.0-2.2-dti", "name": "2.0 / 2.2 DTI", "power": "82–125 hp", "engine": "opel-2.0-dti"}
+      ]},
+      {"id": "astra-h", "name": "Astra", "gen": "H", "from": 2004, "to": 2010,
+       "drive": ["FWD"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-twinport", "name": "1.4 Twinport", "power": "90 hp", "engine": "opel-family0", "gearbox": ["MANUAL"]},
+        {"id": "1.6-1.8", "name": "1.6 / 1.8 16v", "power": "105–140 hp", "engine": "opel-family1", "gearbox": ["MANUAL", "AUTOMATED_MANUAL", "AUTOMATIC"]},
+        {"id": "turbo", "name": "1.6 / 2.0 Turbo", "power": "170–240 hp", "engine": "opel-family1-turbo", "gearbox": ["MANUAL"]},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "90 hp", "engine": "fiat-mjet-1.3", "adBlue": false, "gearbox": ["MANUAL"]},
+        {"id": "1.7-cdti", "name": "1.7 CDTI", "power": "80–125 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]},
+        {"id": "1.9-cdti", "name": "1.9 CDTI", "power": "100–150 hp", "engine": "fiat-mjet-1.9", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "astra-j", "name": "Astra", "gen": "J", "from": 2009, "to": 2015,
+       "drive": ["FWD"], "suspension": "STEEL", "versions": [
+        {"id": "1.4", "name": "1.4 16v", "power": "87–100 hp", "engine": "opel-family0", "gearbox": ["MANUAL"]},
+        {"id": "1.4-turbo", "name": "1.4 Turbo", "power": "120–140 hp", "engine": "opel-1.4t", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-turbo-lpg", "name": "1.4 Turbo GPL Tech (LPG)", "power": "140 hp", "engine": "opel-1.4t-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.6", "name": "1.6 16v", "power": "115 hp", "engine": "opel-family1", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.6-turbo", "name": "1.6 Turbo", "power": "180 hp", "engine": "opel-family1-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "95 hp", "engine": "fiat-mjet-1.3", "adBlue": false, "gearbox": ["MANUAL"]},
+        {"id": "1.7-cdti", "name": "1.7 CDTI", "power": "110–130 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]},
+        {"id": "1.6-cdti", "name": "1.6 CDTI (2013–2015)", "power": "110–136 hp", "engine": "opel-1.6-cdti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0-cdti", "name": "2.0 CDTI", "power": "160–195 hp", "engine": "opel-2.0-cdti", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "astra-k", "name": "Astra", "gen": "K", "from": 2015, "to": 2021,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "turbo", "name": "1.0 / 1.4 / 1.6 Turbo", "power": "105–200 hp", "engine": "opel-sidi-turbo", "gearbox": ["MANUAL", "AUTOMATIC", "CVT"]},
+        {"id": "1.4-turbo-lpg", "name": "1.4 Turbo GPL Tech (LPG)", "power": "125 hp", "engine": "opel-1.4t-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.6-cdti", "name": "1.6 CDTI", "power": "95–160 hp", "engine": "opel-1.6-cdti", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "astra-l", "name": "Astra", "gen": "L", "from": 2021, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 Turbo", "power": "110–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid (2024–)", "power": "136 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "phev", "name": "Plug-in Hybrid", "power": "180–225 hp", "engine": "psa-phev", "gearbox": ["AUTOMATIC"]},
+        {"id": "1.5-diesel", "name": "1.5 Diesel", "power": "130 hp", "engine": "psa-dv5", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "electric", "name": "Astra Electric", "power": "156 hp", "engine": "electric"}
+      ]},
+      {"id": "meriva-a", "name": "Meriva", "gen": "A", "from": 2003, "to": 2010,
+       "drive": ["FWD"], "gearbox": ["MANUAL", "AUTOMATED_MANUAL"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4-twinport", "name": "1.4 Twinport", "power": "90 hp", "engine": "opel-family0"},
+        {"id": "1.6", "name": "1.6 16v", "power": "100–105 hp", "engine": "opel-family1"},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "75 hp", "engine": "fiat-mjet-1.3", "adBlue": false},
+        {"id": "1.7-cdti", "name": "1.7 DTI / CDTI", "power": "75–100 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "meriva-b", "name": "Meriva", "gen": "B", "from": 2010, "to": 2017,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.4", "name": "1.4 16v", "power": "100 hp", "engine": "opel-family0", "gearbox": ["MANUAL"]},
+        {"id": "1.4-turbo", "name": "1.4 Turbo", "power": "120–140 hp", "engine": "opel-1.4t", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-turbo-lpg", "name": "1.4 Turbo GPL Tech (LPG)", "power": "120 hp", "engine": "opel-1.4t-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.3-cdti", "name": "1.3 CDTI", "power": "75–95 hp", "engine": "fiat-mjet-1.3", "gearbox": ["MANUAL"]},
+        {"id": "1.7-cdti", "name": "1.7 CDTI", "power": "95–130 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.6-cdti", "name": "1.6 CDTI (2014–2017)", "power": "95–136 hp", "engine": "opel-1.6-cdti", "gearbox": ["MANUAL"]}
+      ]},
+      {"id": "zafira-b", "name": "Zafira", "gen": "B", "from": 2005, "to": 2014,
+       "drive": ["FWD"], "steering": "HYDRAULIC", "suspension": "STEEL", "versions": [
+        {"id": "1.6-1.8", "name": "1.6 / 1.8 16v", "power": "105–140 hp", "engine": "opel-family1", "gearbox": ["MANUAL", "AUTOMATED_MANUAL", "AUTOMATIC"]},
+        {"id": "1.7-cdti", "name": "1.7 CDTI", "power": "110–125 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL"]},
+        {"id": "1.9-cdti", "name": "1.9 CDTI", "power": "100–150 hp", "engine": "fiat-mjet-1.9", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "zafira-c", "name": "Zafira Tourer", "gen": "C", "from": 2011, "to": 2019,
+       "drive": ["FWD"], "suspension": "STEEL", "versions": [
+        {"id": "1.4-turbo", "name": "1.4 Turbo", "power": "120–140 hp", "engine": "opel-1.4t", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.4-turbo-lpg", "name": "1.4 Turbo GPL Tech (LPG)", "power": "140 hp", "engine": "opel-1.4t-lpg", "gearbox": ["MANUAL"]},
+        {"id": "1.6-cdti", "name": "1.6 CDTI (2013–2019)", "power": "120–136 hp", "engine": "opel-1.6-cdti", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "2.0-cdti", "name": "2.0 CDTI", "power": "110–170 hp", "engine": "opel-2.0-cdti", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "mokka-a", "name": "Mokka / Mokka X", "gen": "A", "from": 2012, "to": 2019,
+       "suspension": "STEEL", "versions": [
+        {"id": "1.6", "name": "1.6 16v", "power": "115 hp", "engine": "opel-family1", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "1.4-turbo", "name": "1.4 Turbo", "power": "140–152 hp", "engine": "opel-1.4t", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.4-turbo-lpg", "name": "1.4 Turbo GPL Tech (LPG)", "power": "140 hp", "engine": "opel-1.4t-lpg", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "1.7-cdti", "name": "1.7 CDTI (2012–2015)", "power": "130 hp", "engine": "opel-1.7-cdti", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.6-cdti", "name": "1.6 CDTI (2015–2019)", "power": "110–136 hp", "engine": "opel-1.6-cdti", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]}
+      ]},
+      {"id": "mokka-b", "name": "Mokka", "gen": "B", "from": 2020, "to": null,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 Turbo (2020–2023)", "power": "100–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.2-hybrid", "name": "1.2 Hybrid (2024–)", "power": "136 hp", "engine": "stellantis-1.2-hybrid", "gearbox": ["DUAL_CLUTCH"]},
+        {"id": "1.5-diesel", "name": "1.5 Diesel", "power": "110 hp", "engine": "psa-dv5", "gearbox": ["MANUAL"]},
+        {"id": "electric", "name": "Mokka Electric", "power": "136–156 hp", "engine": "electric"}
+      ]},
+      {"id": "crossland", "name": "Crossland / Crossland X", "gen": "", "from": 2017, "to": 2024,
+       "drive": ["FWD"], "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2", "name": "1.2", "power": "81–83 hp", "engine": "psa-eb-na", "gearbox": ["MANUAL"]},
+        {"id": "1.2-turbo", "name": "1.2 Turbo", "power": "110–130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"]},
+        {"id": "1.6-diesel", "name": "1.6 Diesel (2017–2018)", "power": "99–120 hp", "engine": "psa-dv6-bluehdi", "gearbox": ["MANUAL"]},
+        {"id": "1.5-diesel", "name": "1.5 Diesel (2018–2024)", "power": "102–120 hp", "engine": "psa-dv5", "gearbox": ["MANUAL", "AUTOMATIC"]}
+      ]},
+      {"id": "grandland", "name": "Grandland / Grandland X", "gen": "", "from": 2017, "to": 2024,
+       "steering": "ELECTRIC", "suspension": "STEEL", "versions": [
+        {"id": "1.2-turbo", "name": "1.2 Turbo", "power": "130 hp", "engine": "psa-eb-turbo", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "phev", "name": "Hybrid / Hybrid4 plug-in", "power": "225–300 hp", "engine": "psa-phev", "gearbox": ["AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.5-diesel", "name": "1.5 Diesel", "power": "130 hp", "engine": "psa-dv5", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "1.6-diesel", "name": "1.6 Diesel (2017–2018)", "power": "120 hp", "engine": "psa-dv6-bluehdi", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-diesel", "name": "2.0 Diesel (2018–2020)", "power": "177 hp", "engine": "psa-dw10-bluehdi", "gearbox": ["AUTOMATIC"], "drive": ["FWD"]}
+      ]},
+      {"id": "insignia-a", "name": "Insignia", "gen": "A", "from": 2008, "to": 2017,
+       "rearBrakes": "DISCS", "suspension": "STEEL", "versions": [
+        {"id": "1.6-1.8", "name": "1.6 / 1.8 16v", "power": "115–140 hp", "engine": "opel-family1", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "1.4-turbo", "name": "1.4 Turbo", "power": "140 hp", "engine": "opel-1.4t", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "1.4-turbo-lpg", "name": "1.4 Turbo GPL Tech (LPG)", "power": "140 hp", "engine": "opel-1.4t-lpg", "gearbox": ["MANUAL"], "drive": ["FWD"]},
+        {"id": "1.6-turbo", "name": "1.6 Turbo", "power": "170–180 hp", "engine": "opel-family1-turbo", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]},
+        {"id": "2.0-cdti", "name": "2.0 CDTI", "power": "110–195 hp", "engine": "opel-2.0-cdti", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD", "AWD"]},
+        {"id": "1.6-cdti", "name": "1.6 CDTI (2015–2017)", "power": "120–136 hp", "engine": "opel-1.6-cdti", "gearbox": ["MANUAL", "AUTOMATIC"], "drive": ["FWD"]}
+      ]}
+    ]}
+  ]
+}

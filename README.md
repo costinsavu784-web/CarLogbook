@@ -6,6 +6,7 @@ A free, personal car service logbook for Android. No account, no server, no ads.
 
 - **Garage:** add several cars (name, make, model, year, odometer). The app reopens on the car you used last.
 - **Add car wizard and Car settings:** a new car is set up in steps: the car, its engine (fuel, hybrid, turbo, timing belt or chain, AdBlue), gearbox and driven wheels, then brakes, steering, springs, headlights and spare wheel. Car settings (gear icon on the car screen) changes the same answers later.
+- **Preloaded car models:** in the wizard and in Car settings, pick brand, model and engine version from searchable lists (Fiat, Volkswagen, BMW, Toyota, Renault, Peugeot, Ford and Opel, models from 2000 on). The pick fills in the answers that version decides; anything uncertain stays a question. The list is `app/src/main/assets/car_models.json`, written by hand; `ModelCatalogTest` checks it.
 - **Parts list per car:** the answers decide which components the car lists. A diesel gets glow plugs and no spark plugs, an automatic no clutch, a front-wheel-drive car no transfer case oil, an LPG car its LPG filters. "Don't know" never hides a part, and a part with logged services always stays visible.
 - **History:** every service for a car, newest first. Tap one to edit or delete it.
 - **Add service:** what you did (with quick-pick suggestions), date, kilometres, notes, and an optional "repeat every X km / Y months".

@@ -98,6 +98,7 @@ fun CarSettingsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             SectionTitle(stringResource(R.string.section_car))
+            ModelPicker(form)
             CarDetailsFields(form)
 
             SectionTitle(stringResource(R.string.specs_engine))

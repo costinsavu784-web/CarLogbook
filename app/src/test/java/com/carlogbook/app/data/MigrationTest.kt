@@ -78,8 +78,11 @@ class MigrationTest {
                 rearBrakes = RearBrakes.DISCS, powerSteering = PowerSteering.ELECTRIC,
                 suspension = Suspension.AIR_REAR, headlights = Headlights.LED, spareWheel = false
             )
-            runBlocking { db.carDao().update(car.withSpecs(specs)) }
-            assertEquals(specs, runBlocking { db.carDao().get(car.id) }!!.specs)
+            assertEquals(null, car.presetId)
+            runBlocking { db.carDao().update(car.withSpecs(specs).copy(presetId = "bmw/5t-g31/520d-mhev")) }
+            val saved = runBlocking { db.carDao().get(car.id) }!!
+            assertEquals(specs, saved.specs)
+            assertEquals("bmw/5t-g31/520d-mhev", saved.presetId)
         } finally {
             db.close()
         }

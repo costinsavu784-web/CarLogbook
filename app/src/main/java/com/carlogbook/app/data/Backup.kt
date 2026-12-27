@@ -31,10 +31,11 @@ data class GarageBackup(
  * Format history: 1 = cars and services. 2 = adds "placements". 3 = adds "parts" per service.
  * 4 = adds "mounted" per car. 5 = adds the scanned code and time on parts. 6 = adds "knownProducts".
  * 7 = adds "specs" per car (fuel, gearbox, drivetrain and so on; unknown answers are left out).
+ * 8 = adds "preset" per car: the preloaded model it was set up from.
  */
 object BackupCodec {
 
-    const val FORMAT_VERSION = 7
+    const val FORMAT_VERSION = 8
     private const val APP_TAG = "CarLogbook"
 
     fun suggestedFileName(today: LocalDate = LocalDate.now()): String =
@@ -89,6 +90,7 @@ object BackupCodec {
                         // Yes/no answers as JSON booleans, the rest as enum names.
                         for ((key, value) in c.specs.toMap()) o.put(key, value.toBooleanStrictOrNull() ?: value)
                     })
+                    .putOpt("preset", c.presetId)
                     .put("services", services)
                     .put("mounted", JSONArray().also { arr ->
                         for (m in entry.mounted) {
@@ -153,7 +155,8 @@ object BackupCodec {
                 currentOdometerKm = c.optInt("currentOdometerKm"),
                 lastOdometerUpdateDay = c.optDay("lastOdometerUpdate") ?: LocalDate.now().toEpochDay(),
                 warnBeforeKm = c.optInt("warnBeforeKm", 1000),
-                warnBeforeDays = c.optInt("warnBeforeDays", 14)
+                warnBeforeDays = c.optInt("warnBeforeDays", 14),
+                presetId = c.optString("preset").ifBlank { null }
             ).withSpecs(
                 c.optJSONObject("specs")?.let { o ->
                     CarSpecs.fromMap(o.keys().asSequence().associateWith { o.optString(it) })

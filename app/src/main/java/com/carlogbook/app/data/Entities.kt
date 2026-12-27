@@ -32,7 +32,9 @@ data class Car(
     val powerSteering: PowerSteering? = null,
     val suspension: Suspension? = null,
     val headlights: Headlights? = null,
-    val spareWheel: Boolean? = null
+    val spareWheel: Boolean? = null,
+    /** The preloaded model it was set up from ("brand/model/version", see ModelCatalog), or null. */
+    val presetId: String? = null
 )
 
 /**

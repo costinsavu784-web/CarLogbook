@@ -132,7 +132,11 @@ fun AddCarScreen(vm: MainViewModel, onDone: () -> Unit) {
             Spacer(Modifier.height(4.dp))
 
             when (step) {
-                WizardStep.CAR -> CarDetailsFields(form)
+                WizardStep.CAR -> {
+                    ModelPicker(form)
+                    Spacer(Modifier.height(4.dp))
+                    CarDetailsFields(form)
+                }
                 WizardStep.SUMMARY -> {
                     PartsListSummary(form.specs, showHistoryNote = false)
                     Spacer(Modifier.height(4.dp))

@@ -22,6 +22,7 @@ import com.carlogbook.app.data.Car
 import com.carlogbook.app.data.CarSpecs
 import com.carlogbook.app.data.specs
 import com.carlogbook.app.data.withSpecs
+import com.carlogbook.app.domain.Preset
 import java.time.LocalDate
 
 /**
@@ -39,7 +40,8 @@ class CarForm(
     warnDays: String = DEFAULT_WARN_DAYS.toString(),
     specs: CarSpecs = CarSpecs(),
     answered: Set<String> = emptySet(),
-    loaded: Boolean = false
+    loaded: Boolean = false,
+    presetId: String? = null
 ) {
     var name by mutableStateOf(name)
     var make by mutableStateOf(make)
@@ -56,6 +58,25 @@ class CarForm(
     /** True once an existing car has been copied in, so a rotation does not reload it over the edits. */
     var loaded by mutableStateOf(loaded)
 
+    /** The preloaded model the answers came from, or null when the car is not from the list. */
+    var presetId by mutableStateOf(presetId)
+
+    /**
+     * Fills in what a preloaded model decides. Answers it does not know are cleared, so nothing
+     * from a car picked earlier stays behind. Headlights and spare wheel depend on the trim and
+     * are never in the list, so they are kept.
+     */
+    fun applyPreset(preset: Preset) {
+        presetId = preset.id
+        make = preset.brand.name
+        model = preset.model.name
+        if (name.isBlank()) name = "${preset.brand.name} ${preset.model.name}"
+        val filled = preset.version.specs.copy(headlights = specs.headlights, spareWheel = specs.spareWheel)
+        specs = filled
+        val fromList = SpecQuestions.all.filter { it.id !in TRIM_QUESTIONS }
+        answered = answered - fromList.map { it.id }.toSet() + fromList.filter { it.hasAnswer(filled) }.map { it.id }
+    }
+
     fun load(car: Car) {
         name = car.name
         make = car.make
@@ -65,6 +86,7 @@ class CarForm(
         warnKm = car.warnBeforeKm.toString()
         warnDays = car.warnBeforeDays.toString()
         specs = car.specs
+        presetId = car.presetId
         loaded = true
     }
 
@@ -102,12 +124,15 @@ class CarForm(
                 warnBeforeDays = warnDaysValue
             )
         }
-        return car.withSpecs(specs.normalized())
+        return car.withSpecs(specs.normalized()).copy(presetId = presetId)
     }
 
     companion object {
         const val DEFAULT_WARN_KM = 1000
         const val DEFAULT_WARN_DAYS = 14
+
+        /** Questions whose answer depends on the trim, never filled in from the list. */
+        private val TRIM_QUESTIONS = setOf("headlights", "spare")
 
         val Saver = listSaver<CarForm, String>(
             save = {
@@ -115,7 +140,8 @@ class CarForm(
                     it.name, it.make, it.model, it.year, it.odometer, it.warnKm, it.warnDays,
                     it.specs.toMap().entries.joinToString(";") { (k, v) -> "$k=$v" },
                     it.answered.joinToString(";"),
-                    it.loaded.toString()
+                    it.loaded.toString(),
+                    it.presetId ?: ""
                 )
             },
             restore = { v ->
@@ -126,7 +152,8 @@ class CarForm(
                         v[7].split(";").filter { "=" in it }.associate { it.substringBefore("=") to it.substringAfter("=") }
                     ),
                     answered = v[8].split(";").filter { it.isNotEmpty() }.toSet(),
-                    loaded = v[9].toBoolean()
+                    loaded = v[9].toBoolean(),
+                    presetId = v[10].ifEmpty { null }
                 )
             }
         )

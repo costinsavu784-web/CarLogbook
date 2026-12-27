@@ -175,6 +175,8 @@ object SpecQuestions {
             get = { it.spareWheel }, set = { s, v -> s.copy(spareWheel = v) }
         )
     )
+
+    val all: List<SpecQuestion> get() = engine + transmission + chassis
 }
 
 /**

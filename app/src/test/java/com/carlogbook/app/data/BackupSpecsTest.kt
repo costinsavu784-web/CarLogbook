@@ -24,8 +24,10 @@ class BackupSpecsTest {
 
     @Test
     fun specsSurviveExportAndImport() {
-        val car = Car(name = "Panda", make = "Fiat", lastOdometerUpdateDay = 20000).withSpecs(specs)
+        val car = Car(name = "Panda", make = "Fiat", lastOdometerUpdateDay = 20000, presetId = "fiat/panda-319/1.2")
+            .withSpecs(specs)
         val json = BackupCodec.encode(GarageBackup(listOf(CarBackup(car, emptyList()))), LocalDate.of(2026, 12, 27))
+        assertEquals("fiat/panda-319/1.2", BackupCodec.decode(json).cars.single().car.presetId)
 
         val written = JSONObject(json).getJSONArray("cars").getJSONObject(0).getJSONObject("specs")
         assertEquals("LPG", written.getString("fuel"))
